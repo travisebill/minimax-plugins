@@ -1,13 +1,18 @@
 ---
 name: audio-reactive-waveform
-description: Render local music as a transparent audio-reactive bar overlay for CapCut or other editors; adapt colors, bar layout and motion from a reference video or screenshots. Use for music visualizers and waveform-style overlays, not audio synthesis or automatic video recreation.
+description: Render local music as audio-reactive bars for a finished MP4 or a transparent overlay for a video editor. Use when adding a frequency spectrum or waveform-style visualization, adapting its layout, colors, or motion from a reference.
 ---
 
 # Audio-reactive waveform
 
-Create a silent ProRes 4444 MOV with real alpha using the bundled local Python/FFmpeg renderer. The default is 48 gold-to-orange mirrored bars at a fixed center baseline. The animation is a 48-band frequency spectrum, not a sample-by-sample waveform or beat detector.
+Use 48 gold-to-orange mirrored bars at a fixed center baseline unless the project calls for a different style. The animation follows frequency-band energy.
 
-## Workflow
+## Choose the output
+
+- **Finished video** — Follow [direct compositing](references/direct-compositing.md). Analyze the approved audio master once and stream RGBA frames from the compact band samples into FFmpeg while encoding each chapter.
+- **Standalone transparent overlay for an editor** — Follow the MOV workflow below when the requested deliverable is a separate alpha clip.
+
+## Transparent MOV workflow
 
 1. Identify the local music input, reference video/screenshots if supplied, desired canvas/FPS, and output directory. Keep the reference's appearance separate from the music that drives the output. For missing paths or an inaccessible reference link, ask for a local clip or representative screenshots; do not claim to have seen inaccessible content.
 2. Inspect actual reference pixels before describing its style. Use local FFmpeg to extract a few representative frames into a task-owned temporary directory. A still frame can establish colors, spacing and layout; motion, attack/release and timing require multiple frames or playback. Label inferred settings and avoid promising an exact reconstruction of an unknown algorithm. Read [reference matching](references/reference-matching.md) for supported adaptations and limits.

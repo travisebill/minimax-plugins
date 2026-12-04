@@ -1004,27 +1004,17 @@ file near the size of the previous release, then say which one you used.
 ```
 background   per-chapter 15 s loop, scaled to 1920×1080, -stream_loop -1
   └ scrim    optional soft vignette under the waveform (local PNG, alpha)
-      └ waveform   transparent 640×280 overlay, positioned per chapter
+      └ waveform   streamed RGBA bars, positioned per chapter
           └ text overlay   chapter name + title, one PNG per chapter
 ```
 
-### ★ The ffmpeg length trap — always limit the output
+### Stream the waveform into the chapter render
 
-**ffmpeg encodes until the *longest* mapped output stream ends, not the shortest.**
-A full-length transparent waveform MOV is thousands of seconds long, so a chapter
-segment silently renders as the whole film.
+Follow [direct waveform compositing](../audio-reactive-waveform/references/direct-compositing.md). Analyze the approved full audio master once. Index the compact band samples by absolute frame and pipe the RGBA frames for each chapter directly into its FFmpeg overlay filter. Retain the samples, style and timeline for rerendering and verification. Use the alpha MOV workflow for a separately requested editor asset.
 
-Measured failure: a 650 s chapter segment rendered 3702 s and 2 GB+ before it was
-caught. Always pass `-t <segment_seconds>` **as an output option**, and verify the
-resulting duration with `ffprobe` before moving on.
+### Bound each chapter render
 
-### ★ The waveform overlay must be written to a local APFS folder
-
-`audio-reactive-waveform`'s renderer finalizes by moving its temp directory into
-place, which fails on exFAT with `Cannot finalize on this filesystem. Use a local
-APFS/NTFS/ext4 folder`. Render the overlay to a local APFS path (for example
-`~/Movies/Waveform Output/`), then reference it from the composition. A 61-minute
-overlay is about 13 GB.
+The looping background can run indefinitely. Set the video frame limit to the planned chapter frame count and verify it with ffprobe. When a render maps audio, also cap its output duration at the intended boundary. Join video-only chapters by frames, then mux the continuous master once.
 
 ### Per-chapter background loops
 
@@ -1155,8 +1145,8 @@ at the new paths. They must cover:
 5. **end-to-end A/V sync** between the visible waveform and the audio. The
    waveform overlay is a *spectrogram*, not a time-domain envelope: extract the
    48 bar heights and compare them against the 48 band energies of the audio,
-   scanning for the best alignment. A time-domain envelope comparison measures
-   the wrong thing. Three traps, all of which produce **false failures**:
+   scanning for the best alignment. Use the following checks to keep the reference
+   consistent and detect false matches:
    - **Reproduce the renderer's own ceiling.** `render_waveform.py` normalises
      against the **98.5th percentile of the whole track**, not of a local
      block. Approximating it with a per-block ceiling re-anchors the dB scale,
@@ -1172,21 +1162,18 @@ at the new paths. They must cover:
      gave a correlation as low as **−0.36** against the audio reference, and
      the fix was not a better threshold: background removal, column-majority
      voting and row-wise background estimates all stayed under 0.93.
-     → **Compare only the bar cores.** The overlay file's alpha channel *is* the
-     exact bar geometry; the pixels where alpha > 0.9 are the bar colour
-     itself in the final frame, so the background cannot influence them.
+     → **Compare only the bar cores.** Use the alpha channel of the streamed
+     RGBA reference frame as the bar mask. In the core pixels, where alpha is
+     above 0.9, the foreground dominates the final color.
      Extract those pixels, compare their **luma** (yuv420p subsamples chroma,
      so luma is the only channel that survives), and scan for the best frame
      offset. Measured on the same cut: 0.975–0.992 at the best offset at every
      test point.
-   - **The check needs the overlay file itself, with its alpha channel.** The
-     encoded film alone is not enough — the bar geometry comes from the
-     overlay's alpha, not from the picture. A 61-minute overlay is about
-     13 GB. Keep it (and the audio-derived reference track) until the release
-     is signed off; if it has to be reclaimed, regenerate it with
-     `audio-reactive-waveform`'s renderer from the master WAV and the saved
-     style JSON — no credits, but the regeneration has to happen before the
-     A/V check can be re-run.
+   - **Regenerate the expected alpha at the frame under test.** Use the
+     saved samples and style with `--start-frame <absolute-frame> --frames 1`.
+     Compare the mask with the final frame at the recorded chapter position.
+     Existing releases built from an alpha MOV can read the recorded source
+     frame from that asset.
    - **Give the check a negative control.** Re-run the comparison against a
      deliberately shifted reference (measured: ±20 frames, 667 ms) and require
      the score to drop clearly below the real one. Without it, a check that
@@ -1230,15 +1217,14 @@ audio.
 
 Two ways out:
 
-- **Single-pass concat (preferred).** One ffmpeg call: each chapter's loop
-  input is `-stream_loop -1` and is cut with `trim` to the exact chapter
-  boundary, each chapter gets its own scrim, waveform slice and text overlay,
-  the six video streams are joined with the **concat filter**, and the master
-  WAV is mapped straight in as the audio. The timeline is rebuilt rather than
-  copied, so nothing can drift, and the audio never passes through an
-  intermediate encode.
-- **Mux the master audio last.** Concat the video only, then mux the master WAV.
-  Cheap, but the video still carries the accumulated per-chapter rounding.
+- **Single-pass concat.** For a project composed in one FFmpeg graph, trim
+  each chapter's background and waveform stream at the exact frame bounds.
+  Apply the chapter scrim and text, join the video streams with the concat
+  filter, and map the master WAV once.
+- **Stream chapter renders and mux the master audio last (default).**
+  Render each video-only chapter with its absolute waveform sample range.
+  Concat the segments after validating their integer frame counts, then mux
+  the approved master WAV as one continuous audio track.
 
 ### ★ Cut the chapters by frame number, not by seconds
 

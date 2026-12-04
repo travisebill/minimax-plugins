@@ -7,7 +7,7 @@
 | 外掛 | 版本 | 技能數 | 說明 |
 | --- | --- | --- | --- |
 | `learning-game-studio` | 0.2.1 | 2 | 教學遊戲機制與互動回饋 |
-| `three-kingdoms-focus-studio` | 1.7.1 | 8 | 三國音樂企劃、影片製作、提示詞、審查與 YouTube 發布 |
+| `three-kingdoms-focus-studio` | 1.8.0 | 8 | 三國音樂企劃、影片製作、提示詞、審查與 YouTube 發布 |
 | `afpds-studio` | 1.0.0 | 2 | AFP / MO:DCA 規格語料庫與頁面渲染器 |
 
 > 本表列的是**原始碼版本**。Codex 的已發布 ZIP 仍是 1.2.1（`codex/dist/`）——
