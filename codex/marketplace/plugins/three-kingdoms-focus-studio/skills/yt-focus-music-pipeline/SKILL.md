@@ -13,13 +13,13 @@ description: >-
 Read [Codex runtime guidance](../../CODEX.md) before using this skill. Resolve bundled skills and resources relative to this installed package.
 
 
-本 skill **不重做**底下六個 skill 的工作。它只做三件事：
+本 skill **不重做**底下專門 skill 的工作。它只做三件事：
 
 1. **分流** — 判斷這次要做哪一條路徑。
 2. **擋閘門** — 認出哪些節點必須由使用者明確確認，不能由代理自行跨越。
 3. **管交接** — 定義 skill 之間要傳什麼、怎麼命名、狀態怎麼記。
 
-依需求讀取並遵循下列套件內 skill，不在此複製它們的流程細節：
+依製作需求讀取下列套件內 skill。
 
 | Skill | 目錄 | 職責 |
 |---|---|---|
@@ -28,6 +28,7 @@ Read [Codex runtime guidance](../../CODEX.md) before using this skill. Resolve b
 | `music3-instrumental-prompts` | `skills/music3-instrumental-prompts/` | 純器樂 Music 3.0 Structured Caption 撰寫（templates/ + references/） |
 | `three-kingdoms-music-review` | `skills/three-kingdoms-music-review/` | prompt 與音檔的審查 QA，附 `scripts/measure_audio.py` |
 | `three-kingdoms-vocal-single` | `skills/three-kingdoms-vocal-single/` | 角色人聲單曲、歌詞與發音鎖、分鏡圖、YouTube Short 分支 |
+| `audio-reactive-waveform` | `skills/audio-reactive-waveform/` | 用小型頻譜資料在成片渲染時疊加波形，也支援剪輯器用的透明素材 |
 | `yt-publish-strategy` | `skills/yt-publish-strategy/` | **YouTube 發布策略**：標題與關鍵字選詞、說明結構、hashtag 使用、AI 揭露義務、YPP 變現合規、競爭者基準 |
 
 讀取這些檔案時以套件內的相對路徑為準，不要假設它們存在於 `~/.agents/skills/` 或 `~/.codex/skills/`。
@@ -99,6 +100,7 @@ MCP 執行層**不取消**任何閘門。創意核准 ≠ 供應商執行授權�
   → 章節拼接：video-project 的 chapter audio assembly
   → 封面圖兩階段：無文字母版 → 有標題成品（封面 prompt 需先確認；兩個階段各自需獨立核准）
   → 15 秒循環影片：MiniMax-H3，以已核准封面為首幀；產出後剝音軌 + 量測循環接縫
+  → 整片合成：按 video-project 的 Full-length video production，需要波形時使用頻譜資料串流疊加
   → 發布文案 + 置頂留言 + 歸檔紀錄
   → 交付前 QC
 ```
@@ -150,6 +152,10 @@ MCP 執行層**不取消**任何閘門。創意核准 ≠ 供應商執行授權�
 
 ---
 
+
+## 成片波形
+
+成片需要波形時，在 FFmpeg 直接將頻譜 RGBA 幀疊入 MP4。保留母帶、精簡頻譜樣本、樣式及時間軸，供重製與檢驗。操作見 [成片波形合成](../audio-reactive-waveform/references/direct-compositing.md)。交付需求是獨立透明素材時，使用波形技能的 MOV 流程。
 
 ## 供應商選擇
 
@@ -289,20 +295,18 @@ skill 之間靠檔案與命名交接，**不要靠對話記憶**。
 搬過去之後等於拿不回來。實測為了取回 13.9 GB 的波形母檔，
 只能用 `mv` 回專案目錄再重產一次（12–15 分鐘）。
 
-**所以移出之前，先確認還會不會需要重跑合成。**
-需要重跑（例如改了疊加層要重新合成）時，母檔就必須留在工作目錄裡。
-重產指令寫在發布包的 `video/waveform/README.md` → 可復原，但要付時間成本。
+使用串流合成的發布包，留存波形樣本、樣式、時間軸與重製指令。舊發布包若以透明 MOV 合成，先核對重製依賴及 `video/waveform/README.md` 的重產指令，再按核准範圍移出檔案。
 
 ---
 
 ## 自動守門 — Plugin Hook
 
-這個外掛自帶四個 Hook（`hooks/hooks.json`），把容易漏掉的紀律變成機械性檢查。
+以下為上游 MiniMax 版的 Hook。Codex 製作時按發布包記錄檢查合成所用的波形資料，並執行後述的成片驗證。
 **它們是保險，不是流程的替代品** —— 閘門仍要使用者明確回應。
 
 | 事件 | 觸發 | 會做什麼 |
 |---|---|---|
-| `SessionStart` | 回合開始 | 檢查波形疊加條母檔是否還在（不在 → 提醒 A/V 驗證會失敗並給重生指令）、列出本工作目錄已有的發布包 |
+| `SessionStart` | 回合開始 | 檢查上游工作區已記錄的合成依賴與發布包 |
 | `PreToolUse` (`bash`) | 指令含 `git` | **先清側車檔再讓命令跑**。exFAT 上 macOS 會替每個檔案生成 `._檔名`，連 `.git/objects/pack/` 裡的都被 git 當 pack index 讀 → 每個指令都噴 `non-monotonic index`，錯誤訊息不可讀 |
 | `PostToolUse` (`bash`) | 指令含 python／pytest／npm／node／git | 清掉 `__pycache__` 與側車檔。整包驗證掃的是**檔案系統**，遇到這些會直接斷言失敗 |
 | `Stop` | 代理準備結束 | **交付前守門**：用 ffprobe 比對成片的**影片軌與音軌時長**（差 > 0.05 s 就擋）、**幀數 == round(時長 × 影格率)**。不符就要求代理繼續處理 |

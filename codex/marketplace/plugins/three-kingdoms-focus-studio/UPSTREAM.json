@@ -4,7 +4,7 @@
   "ported_date": "2026-10-05",
   "name": "three-kingdoms-focus-studio",
   "source_version": "1.4.0",
-  "codex_version": "1.4.0",
+  "codex_version": "1.8.0",
   "files": [
     {
       "source_path": ".minimax-plugin/plugin.json",
@@ -150,7 +150,7 @@
       "source_path": "skills/three-kingdoms-video-project/SKILL.md",
       "source_sha256": "6a477f97f80f0a407c9431d73aafc29494d1cfd66ef4bb1f0c316304310851b2",
       "codex_path": "skills/three-kingdoms-video-project/SKILL.md",
-      "codex_sha256": "3486d3a684aedd8bbd206f0b2eb51800309beb59616bb5d24cd9af1a1183b83a",
+      "codex_sha256": "8e10bba40f627c8ac6bbe7e8ca6f6570013526ef74d2d5c384bd598f38b817a4",
       "change": "adapted"
     },
     {
@@ -164,7 +164,7 @@
       "source_path": "skills/yt-focus-music-pipeline/SKILL.md",
       "source_sha256": "aa2737ca1be5afcc15f5851ad76ee83410bd4e3fce2326023e47906dda8ec9e0",
       "codex_path": "skills/yt-focus-music-pipeline/SKILL.md",
-      "codex_sha256": "4fd1ffa5e7dda40e509c8ff059188a8a1102a61bba9bacebad08ff02be37625c",
+      "codex_sha256": "f3c3bdf5379b0f2e93f5d4a1ea9f864ccbee83e90cc6dfc0bbe6ef67926b3701",
       "change": "adapted"
     },
     {
@@ -207,14 +207,14 @@
       "source_path": null,
       "source_sha256": null,
       "codex_path": ".codex-plugin/plugin.json",
-      "codex_sha256": "8add725040c95aaacca88efa40f0c4aa67017f87cf1d1e9ba7a97fb21997d804",
+      "codex_sha256": "9fd6fc07bc38dfa64e9f06ebf1b51762f2e78b4ad6c603cdb5aee03426886184",
       "change": "adapted"
     },
     {
       "source_path": null,
       "source_sha256": null,
       "codex_path": "CODEX.md",
-      "codex_sha256": "8419bffe6218f3ceafc51e54f4ba4dd83bcb6b13e0b2bf26a199e4f2687d8b4f",
+      "codex_sha256": "70bdf3d4121365aa0a6735c706674d6f4fdf0e0cf26aa40fbaf6b8b068943330",
       "change": "adapted"
     },
     {
@@ -235,21 +235,21 @@
       "source_path": null,
       "source_sha256": null,
       "codex_path": "plugin.json",
-      "codex_sha256": "6a18f4e7d1bdc849d0a82af79445d5445ee5aca622bbcf9424beec599d9aae5b",
+      "codex_sha256": "585e165f9dd347ce4fe126b477b69c33d98c23a0a65e58a877feb75bb31dbb5c",
       "change": "adapted"
     },
     {
       "source_path": "skills/audio-reactive-waveform/SKILL.md",
       "source_sha256": "aff49a016d734fe81b9e909ec372df6dbef36922bb8e828d50e3266bfd0ef83a",
       "codex_path": "skills/audio-reactive-waveform/SKILL.md",
-      "codex_sha256": "161105e662ab31f4250e4e1da1a3de3e905511483c1b82c3fe6621dfdae80766",
-      "change": "unchanged"
+      "codex_sha256": "e21ebe6bfca00d2fe8e3f93562dcfb9daeba3046dd051defa6ea095bf9a60538",
+      "change": "adapted"
     },
     {
       "source_path": null,
       "source_sha256": null,
       "codex_path": "skills/audio-reactive-waveform/agents/openai.yaml",
-      "codex_sha256": "38d19af6d809220da6d460c3a82fa2d154db14d1e9154115b821d262e1fac743",
+      "codex_sha256": "51b2d176203cf758f7dde776e9aefd98a36fe58483f44885cca8645489bc7c4d",
       "change": "adapted"
     },
     {
@@ -305,15 +305,15 @@
       "source_path": "skills/audio-reactive-waveform/scripts/render_waveform.py",
       "source_sha256": "9c71b74c06a1f4d1dcc4aad5f8722c97fd55201baae08b6ef51a25e54f90ba44",
       "codex_path": "skills/audio-reactive-waveform/scripts/render_waveform.py",
-      "codex_sha256": "9c71b74c06a1f4d1dcc4aad5f8722c97fd55201baae08b6ef51a25e54f90ba44",
-      "change": "unchanged"
+      "codex_sha256": "23939a5fc69a65235b5142bf5eba022f85c721e18c341a5d489b5aeb2f0baf15",
+      "change": "adapted"
     },
     {
       "source_path": "skills/audio-reactive-waveform/tests/test_renderer.py",
       "source_sha256": "a7388c71ae96ca47e2adeb51151f303f3a8d4e6939aed82f7ea19ce668b6aca8",
       "codex_path": "skills/audio-reactive-waveform/tests/test_renderer.py",
-      "codex_sha256": "a7388c71ae96ca47e2adeb51151f303f3a8d4e6939aed82f7ea19ce668b6aca8",
-      "change": "unchanged"
+      "codex_sha256": "cb5813d1439b175fe469df03d4be0fe6b416d6dce57824b23d0831b137532efe",
+      "change": "adapted"
     },
     {
       "source_path": null,
@@ -419,6 +419,13 @@
       "codex_path": "skills/yt-focus-music-pipeline/scripts/design_wait_many.py",
       "codex_sha256": "a5fc76237535d28ddc586c2b21d1759d79bab415a034589d2f6316b23b31c0d4",
       "change": "added_for_mcp_execution_layer"
+    },
+    {
+      "source_path": null,
+      "source_sha256": null,
+      "codex_path": "skills/audio-reactive-waveform/references/direct-compositing.md",
+      "codex_sha256": "32c504a7de4708eb92d4dd6716400c76fbef96781d8cb639d09a7fc26fc26a6c",
+      "change": "codex_native_not_in_source"
     }
   ],
   "revision_date": "2026-10-22"

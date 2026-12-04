@@ -1,4 +1,4 @@
-"""Public CLI → MOV regression tests; generated tones only, no private assets."""
+"""Public renderer CLI tests using generated tones."""
 import json
 from pathlib import Path
 import shutil
@@ -104,6 +104,60 @@ class RendererCLI(unittest.TestCase):
         style.write_text(json.dumps({'bars':96, 'bar_width':.002}))
         result = self.render('--style',str(style),'--duration','.1')
         self.assertNotIn('RuntimeWarning',result.stderr)
+
+    def test_compact_samples_stream_a_frame_range_into_ffmpeg(self):
+        self.require_media()
+        import numpy as np
+
+        style = ['--width', '320', '--height', '140', '--fps', '10']
+        bands = self.root / 'spectrum.npy'
+        subprocess.run(
+            [sys.executable, str(SCRIPT), '--input', str(self.audio),
+             '--output', str(bands), *style],
+            check=True, capture_output=True,
+        )
+        data = np.load(bands, allow_pickle=False)
+        self.assertEqual(data.shape, (6, 48))
+        self.assertEqual(data.dtype, np.dtype('float32'))
+        self.assertLess(bands.stat().st_size, 2_000)
+        raw_cli = [sys.executable, str(SCRIPT), '--samples', str(bands), '--output', '-', *style]
+        whole = subprocess.check_output(raw_cli)
+        frame_size = 320 * 140 * 4
+        self.assertEqual(len(whole), 6 * frame_size)
+        section = subprocess.check_output([*raw_cli, '--start-frame', '2', '--frames', '3'])
+        self.assertEqual(section, whole[2 * frame_size:5 * frame_size])
+        bad_range = subprocess.run(
+            [*raw_cli, '--start-frame', '4', '--frames', '3'], capture_output=True,
+        )
+        self.assertNotEqual(bad_range.returncode, 0)
+        self.assertEqual(bad_range.stdout, b'')
+
+        final = self.root / 'composited.mp4'
+        subprocess.run(
+            ['ffmpeg', '-nostdin', '-v', 'error', '-n', '-filter_complex_threads', '2',
+             '-f', 'lavfi', '-i', 'color=c=blue:s=320x140:r=10',
+             '-f', 'rawvideo', '-pixel_format', 'rgba', '-video_size', '320x140',
+             '-framerate', '10', '-i', 'pipe:0', '-filter_complex',
+             '[0:v][1:v]overlay=x=0:y=0:shortest=1,format=yuv420p[v]',
+             '-map', '[v]', '-an', '-frames:v', '3', '-c:v', 'libx264', str(final)],
+            input=section, check=True, capture_output=True,
+        )
+        info = json.loads(subprocess.check_output(
+            ['ffprobe', '-v', 'error', '-show_streams', '-of', 'json', str(final)],
+        ))
+        self.assertEqual(len(info['streams']), 1)
+        self.assertEqual(info['streams'][0]['codec_name'], 'h264')
+        self.assertEqual(int(info['streams'][0]['nb_frames']), 3)
+        self.assertAlmostEqual(float(info['streams'][0]['duration']), .3, places=3)
+        rgb = subprocess.check_output(
+            ['ffmpeg', '-v', 'error', '-i', str(final), '-frames:v', '1',
+             '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
+        )
+        frame = np.frombuffer(rgb, np.uint8).reshape(140, 320, 3)
+        self.assertGreater(int(frame[0, 0, 2]), 200)
+        self.assertTrue(np.any(frame[:, :, 0] > 180))
+        self.assertEqual(list(self.root.glob('*.mov')), [])
+        self.assertEqual(list(self.root.glob('.waveform-*')), [])
 
     def test_help_without_third_party_packages(self):
         result = subprocess.run([sys.executable, '-S', str(SCRIPT), '--help'], capture_output=True,text=True)
