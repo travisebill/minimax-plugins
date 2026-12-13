@@ -1,6 +1,13 @@
 # 三國音樂工作室 — Codex 版
 
-版本：1.5.1（原始碼版本；2026-10-05 移植自上游 1.2.0，已發布 ZIP 仍為 1.2.1）
+原始碼版本 1.9.0。倉庫舊版 ZIP 與市場原始碼分開管理。
+
+## 1.9.0 製作流程
+
+- 先確認代表曲和風格，再依[授權範圍](CODEX.md#review-scope-for-long-form-instrumental-projects)選逐首、章節或成片審閱。預設建議成片審閱。
+- 使用[實聽和修剪流程](skills/three-kingdoms-music-review/SKILL.md)記錄聽感、主題和剪點。保留原始 WAV。模型能力以當次實際音訊輸入為準。
+- 長片完成後主動提出[兩個直式短片方案](skills/three-kingdoms-music-shorts/SKILL.md)，選一、兩案或略過。可用多貓互動與自然速度。另附解碼檢查工具。
+- [發布核對表](skills/yt-publish-strategy/templates/paired-release.md)分開記錄兩片。台北時間 00:00／07:00 僅供確認。發布、連結與留言各依授權執行。
 
 三國主題音樂的企劃、純器樂提示詞、角色人聲單曲、候選審查、章節拼接、封面與 YouTube 發布策略。保存人工核准與來源紀錄；內附上游 2026-09-30 的歷史研究資料，實際使用前查核最新政策。
 
@@ -8,7 +15,9 @@
 
 - `music3-instrumental-prompts`
 - `three-kingdoms-focus-music`
+- `audio-reactive-waveform`
 - `three-kingdoms-music-review`
+- `three-kingdoms-music-shorts`
 - `three-kingdoms-video-project`
 - `three-kingdoms-vocal-single`
 - `yt-focus-music-pipeline`

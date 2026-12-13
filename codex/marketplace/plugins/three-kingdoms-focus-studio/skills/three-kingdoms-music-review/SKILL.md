@@ -1,6 +1,6 @@
 ---
 name: three-kingdoms-music-review
-description: Review Three Kingdoms focus-music prompts, generated audio candidates, and chapter transitions against the approved project brief. Produce evidence-based arrangement, harmony, listening-purpose and technical QA recommendations while preserving human selection.
+description: Review Three Kingdoms focus-music prompts, generated audio candidates, and chapter transitions against the approved project brief. Produce evidence-based arrangement, harmony, listening-purpose and technical QA recommendations while preserving human selection. Use for direct audio listening, theme recognition, first-beat edits and re-listening (實聽、剪前奏、複聽).
 ---
 
 # Three Kingdoms Music Review
@@ -24,6 +24,20 @@ Record mode and evidence coverage before conclusions:
 - `continuity`: both actual adjacent sources are required; clearly mark when only a planned transition was assessed.
 
 Use evidence labels `measured`, `audio-model-observation`, `human-observation`, `prompt-intent`, `inference`, `not-assessed`. An MP3 path, player embed, waveform, spectrogram or ffmpeg report does not itself give the language model auditory perception. Missing listening evidence remains `not-assessed`, never a pass. Numeric DSP estimates of BPM, key or instrument identity are estimates, not listening facts.
+
+## 實際聆聽與剪輯
+
+1. 先核對本次模型及工具能否把音訊送到模型的聽覺輸入。以一小段實際音訊確認可用。曾使用 GPT-6.3 Astra 的經驗僅供參考，依當次能力選擇。優先在授權環境直接聽原始 WAV。傳送給外部服務須有授權。
+2. 用 [聽審紀錄](templates/listening.md) 記錄檔案版本、SHA-256、聽者與時間區段。超過輸入限制時可分成約 20–30 秒的連續區段，重疊約一秒，複聽跨段樂句。精確標示有聽到的範圍及缺口。無聽覺時仍交付量測與可播放片段，聽感記為 `not-assessed`，取得人工聽感後再判斷。
+3. 分開寫下訊號起音與主旋律首拍。確認是否有打拍、哼唱、特殊聲音、額外短音、音色突變或不合規的前奏。按本曲規格評估主奏、配器、律動、情緒曲線、專注干擾與自然收尾。複聽最後一個樂句至檔尾，特別檢查尾音後再起奏。
+4. 先單聽音樂，按專案主題評為「明顯／局部可辨／偏淡」，附實際時間和聽感。聖誕例子可聽頌歌式旋律、和聲回應與鈴音的位置。單憑三拍子、樂器標籤或畫面不足以判定。保留不同章節的強弱設計。
+5. 若獲准修剪，先定位主句前的乾淨空隙，對照兩個剪點，保留起音與呼吸。可用 [trim_wav.py](scripts/trim_wav.py) 對一般 PCM WAV 按取樣框另存。下例為 48 kHz、4.970 秒的個案。依實聽決定剪點，不預設每首都要剪。輸出是試聽版，來源原封保留。預設保留檔尾，僅在獲准剪尾且已定位完整衰減後才指定排他的結束框。遇到重疊無法乾淨修復就報告，不自動重生。
+6. 用原有 measure_audio.py 重測並直接複聽新檔，確認切口無爆音、首音完整、尾音未截斷。另記來源與新檔的時碼。全曲結論須有完整覆蓋。連播時跨每個接點聽前後兩句，檢查空白、音量、拍感、主題延續與下一首起音。抽聽接點的報告要標示未聽區段。
+7. 依 [共用授權](../../CODEX.md#review-scope-for-long-form-instrumental-projects) 交由製作流程選用。聽審報告提供推薦。代選另存授權依據，最終核准留給使用者。
+
+```sh
+python3 scripts/trim_wav.py original.wav audition-v01.wav --start-frame 238560 --fade-ms 10
+```
 
 ## Which question goes to which tool
 
@@ -167,11 +181,13 @@ own. Measured 2026-10-22, a candidate was said to carry "vinyl crackle", while t
 measured a 10–16 kHz floor of −91.0 dB — effectively digital silence. The claim was refuted by
 measurement, not by argument.
 
-## The listening gate belongs to the user
+## Final acceptance belongs to the user
+
+For B/C intermediate assets, record the actual model listening evidence and delegated decision separately. Advance on an authorized `delegated-selection` within the agreed scope. The human acceptance rules here apply at the selected review boundary.
 
 `agent-recommended` is not `user-approved`, and this is not a formality. A track the user has heard in their own room on their own equipment at their own volume is a stronger observation than any desk measurement, and it is the only observation that accounts for the listening context.
 
-A track is not verified until the user says so. "Much better" is progress, not approval. When a technical check passes but the listening gate is open, report `pending_user_confirmation` and keep working; never close the gate by inferring intent from an earlier comment.
+Only the user can mark a track as personally approved. "Much better" is progress, not approval. When a technical check passes but the listening gate is open, report `pending_user_confirmation` and keep working; never close the gate by inferring intent from an earlier comment.
 
 Record the candidate number the user generated, not just the filename. `t03-v05.mp3` means five attempts existed; knowing which one was selected, and why, is the part that is lost when only the final file is kept.
 

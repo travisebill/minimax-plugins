@@ -24,13 +24,19 @@ class PackageCLI(unittest.TestCase):
             report = json.loads(result.stdout)
             music = next(p for p in report['plugins'] if p['name'] == 'three-kingdoms-focus-studio')
             self.assertIn('audio-reactive-waveform', music['skills'])
-            self.assertEqual(len(music['skills']), 8)
+            self.assertIn('three-kingdoms-music-shorts', music['skills'])
+            self.assertEqual(len(music['skills']), 9)
             learning = next(p for p in report['plugins'] if p['name'] == 'learning-game-studio')
             self.assertEqual(set(learning['skills']), {'learning-mechanics', 'learning-game-feel'})
             for archive in (f"three-kingdoms-focus-studio-{music['version']}-codex.zip",
                             'minimax-codex-plugins-bundle.zip'):
                 with zipfile.ZipFile(copy / 'dist' / archive) as package:
                     names = package.namelist()
+                    for item in ('three-kingdoms-music-shorts/scripts/check_short.py',
+                                 'three-kingdoms-music-review/scripts/trim_wav.py',
+                                 'three-kingdoms-music-review/templates/listening.md',
+                                 'yt-publish-strategy/templates/paired-release.md'):
+                        self.assertTrue(any(n.endswith('/skills/' + item) for n in names), item)
                     for suffix in ('SKILL.md', 'scripts/render_waveform.py', 'requirements.txt',
                                    'assets/gold-mirrored.json', 'references/local-setup.md'):
                         self.assertTrue(any(n.endswith('skills/audio-reactive-waveform/' + suffix) for n in names), suffix)
