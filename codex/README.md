@@ -1,6 +1,6 @@
 # Codex 教學、音樂與 AFP 工作室
 
-這是 [travisebill/minimax-plugins](https://github.com/travisebill/minimax-plugins) 的 Codex 移植版本，保留三個獨立外掛，共 12 個技能。
+這是 [travisebill/minimax-plugins](https://github.com/travisebill/minimax-plugins) 的 Codex 移植版本，保留三個獨立外掛，共 13 個技能。
 
 > **版本要分清兩件事**：本表列的是**原始碼版本**；已發布的 ZIP 仍是較早的版本（`dist/`），移植當時的規格與驗證紀錄保留在 `spec.md` 與 `validation/`。原始碼可以先跑，發布產物與主機驗證另排期 —— 見 `marketplace/plugins/three-kingdoms-focus-studio/WAVEFORM.md`。
 
@@ -9,7 +9,7 @@
 | 外掛 | 版本 | 可以做什麼 |
 | --- | --- | --- |
 | 教學遊戲工作室 `learning-game-studio` | 0.2.1 | 學習目標與遊戲機制配對、互動實作、回饋動畫、進度獎勵、手機與無障礙驗收 |
-| 三國音樂工作室 `three-kingdoms-focus-studio` | 1.8.0 | 音樂與影片企劃、純器樂提示詞、角色人聲單曲、候選審查、章節拼接、封面、整部上傳影片製作與 YouTube 文案 |
+| 三國音樂工作室 `three-kingdoms-focus-studio` | 1.9.0 | 實聽剪輯、長片衍生 Shorts、音樂與影片企劃、純器樂提示詞、角色人聲單曲、候選審查、章節拼接、封面、整部上傳影片製作與 YouTube 文案 |
 | AFP 文件工作室 `afpds-studio` | 1.0.0 | AFP / MO:DCA 規格知識（附 AFPC 全文語料與位元組驗證器）＋ MO:DCA 資料流 → PNG 頁面渲染器 |
 
 ## 安裝
@@ -38,6 +38,7 @@ codex plugin list --marketplace travis-codex-studios --json
 - 回饋：「答對和答錯看起來一樣，幫我改善回饋並檢查 reduced motion 與手機操作。」
 - 音樂：「規劃一支三國主題讀書音樂影片，先整理規格，再走提示詞審查與確認。」
 - 審查：「檢查這批候選音檔的技術品質，清楚標示尚未有聆聽證據的部分。」
+- 短片：「從長片挑出主題最鮮明的 30 秒，先提兩案，我選好才製作。」
 - 發布：「整理這支影片的 YouTube 標題與說明，查核最新官方政策。」
 - AFP：「解析這份 .afp 檔，列出它的物件結構與對應的規格頁碼。」「把這個 AFP 的第 1 頁 render 成 PNG 給我看。」
 

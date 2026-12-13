@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate and export the two local Codex plugins (requires PyYAML)."""
+"""Validate and export the local Codex plugins (requires PyYAML)."""
 import hashlib
 import json
 import re
@@ -17,7 +17,7 @@ EXPECTED = {
         'yt-focus-music-pipeline', 'three-kingdoms-focus-music',
         'three-kingdoms-video-project', 'music3-instrumental-prompts',
         'three-kingdoms-music-review', 'three-kingdoms-vocal-single',
-        'yt-publish-strategy', 'audio-reactive-waveform',
+        'yt-publish-strategy', 'audio-reactive-waveform', 'three-kingdoms-music-shorts',
     },
     'afpds-studio': {'afpds-expert', 'afp-renderer'},
 }

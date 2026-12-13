@@ -16,6 +16,8 @@ description: >-
 Read [Codex runtime guidance](../../CODEX.md) before using this skill. Resolve bundled skills and resources relative to this installed package.
 
 
+For long-form instrumental projects, apply [shared review scope](../../CODEX.md#review-scope-for-long-form-instrumental-projects) to all approval steps below. In B/C, an explicitly delegated choice can advance internal work without a per-asset wait. Preserve the separate final review. Keep all original sources, trim versions, selected hashes and actual cue times. For short promotional stories use [music Shorts](../three-kingdoms-music-shorts/SKILL.md).
+
 This skill is self-contained. It does not require a repository SOP to run. If a
 current repository contains `CONTEXT.md`, `AGENTS.md`, character indexes, or a
 project index, inspect and respect them; those files refine local naming and
@@ -265,11 +267,11 @@ rediscover per project. It lives here because this file is the procedure a new
 project follows, and a rule that exists only in chat memory does not survive a
 planning session.
 
-- **Every frame family needs one cat**: the cover, each chapter image, and the
+- **Every long-form frame family needs one cat**: the cover, each chapter image, and the
   loop video of that chapter. The cat is **not obvious but is observable**, and
   it **must be in motion** — tail sweep, head turn, stretch, rubbing a post. A
   static cat pasted into a corner does not satisfy the rule.
-- **At most one cat in a frame at a time.**
+- **At most one cat per long-form frame.** Promotional Shorts may feature multiple cats interacting at natural speed.
 - **The cats are permanent channel assets, not a candidate pool.** Each one locks
   its coat pattern, eye colour, body type, accessories, personality and a
   signature action family, and carries its own version number. **To change one,
@@ -560,8 +562,8 @@ approval state. Each per-song prompt must contain:
 The anchor-selection sequence is deliberate:
 
 1. Create `opening-core-prompt-v1.md` and use that exact prompt to generate
-   three candidates. These are three audio candidates for one track, not three
-   different prompt files. Vary the seed only when the target interface
+   the confirmed candidate count (one is valid). Use a single standalone
+   prompt for all candidates of that track. Vary the seed only when the target interface
    supports it, and preserve each candidate's filename, seed and settings.
 2. Inspect the uploaded candidates against the same rubric: project identity,
    instrumental and vocal compliance, chapter function, motif and instrument
@@ -575,8 +577,8 @@ The anchor-selection sequence is deliberate:
    selection or approval. Record the selected candidate ID, rejection reasons,
    actual measured properties and the approval phrase.
 4. Create `chapter-01-core-prompt-v1.md` from the approved opening anchor,
-   generate three candidates with that exact prompt, review them, and wait for
-   approval. Repeat the same core-first sequence in declared chapter order;
+   generate the authorized count with that exact prompt, then review and
+   record the decision under the active mode. Repeat the same core-first sequence in declared chapter order;
    each chapter core inherits the approved preceding anchor while expressing
    its own chapter function.
 5. Only after a chapter core is approved, create the remaining prompts in that
@@ -720,7 +722,7 @@ audio approval. For each candidate set:
   compatibility;
 - rank the candidates and give a recommendation with evidence. Wait for the
   user's explicit selection or approval before writing `user-approved` or
-  using that candidate as the next anchor. An approval may use a phrase such as
+  using that candidate as the next anchor outside delegated scope. An approval may use a phrase such as
   `批准 music-candidate-opening-core-02`; if the user selects by filename,
   record the exact wording and map it to the candidate ID;
 - preserve candidate IDs, filenames, prompt version, seed/settings, measured
@@ -745,7 +747,7 @@ track before completion.
 ## Chapter audio assembly
 
 Use a separate assembly branch for each declared chapter after every song in
-that chapter has a user-approved candidate and its exact source file is
+that chapter has a user-approved candidate or documented in-scope delegated selection and its exact source file is
 available:
 
 ```text
@@ -762,7 +764,7 @@ files are unavailable, keep the chapter assembly state `external-unreviewed`
 and stop at the missing-input gate.
 
 Use `not-started`, `inputs-pending`, `assembly-review`, `approved`,
-`external-unreviewed` and `failed` as the chapter-audio status vocabulary. A
+`external-unreviewed`, `delegated-selection` and `failed` as the chapter-audio status vocabulary. A
 chapter reaches `approved` only after its WAV, assembly record and technical
 and listening checks are complete and the user has approved that exact version.
 
@@ -810,8 +812,9 @@ For each chapter:
    clipping,
    audible phrase continuity, and a natural chapter ending. If the environment
    cannot audibly inspect audio, report that limitation and mark the listening
-   checks `metadata-only` rather than `passed`.
-7. Present the chapter WAV together with its assembly record and wait for a
+   checks `not-assessed`.
+7. For delegated C, retain the WAV, join checks and decision as evidence for final review.
+   Otherwise present the chapter WAV together with its assembly record and wait for a
    separate user approval such as `批准 chapter-audio-chapter-01-v1`. A chapter
    audio approval does not retroactively approve a candidate, prompt, cover or
    video. If a source, order or boundary changes, create a new assembly version
@@ -1329,7 +1332,7 @@ At every gate, and again before completion, verify:
   chapter, candidate count and anchor references;
 - opening-core and every chapter-core candidate set has three preserved
   candidates unless the spec records an explicit exception; each reviewed set
-  has a recommendation, a user decision, and a selected candidate or a clear
+  has a recommendation, a user decision or authorized delegated choice, and a selected candidate or a clear
   failure state;
 - each dependent track points to an approved core and predecessor, and the
   continuity map records incoming/outgoing handoffs plus `passed`, `planned` or

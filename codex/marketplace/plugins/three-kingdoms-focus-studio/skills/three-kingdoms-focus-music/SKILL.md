@@ -159,7 +159,7 @@ If the user asks for cover art, avatar, banner, or album art, reuse the same Thr
 - Banner: wide 16:9, with safe-area composition for YouTube.
 - Album art: clear title hierarchy, strong symbol, readable at thumbnail size.
 - Style: Chinese ink-wash, seal-carving, scholar-warrior restraint, minimal clutter, readable at thumbnail size.
-- **Every release carries one cat.** Since S02-P04 this is a channel rule, not a per-release
+- **Long-form covers and chapter loops carry one cat per frame.** Since S02-P04 this is a channel rule, not a per-release
   choice: the cat is not obvious but is observable, and it must be in motion. The roster of
   permanent cat assets lives in the previous release package under
   `character-assets/manifest.md`; read it, pick from it, and do not regenerate the sheets.
@@ -168,6 +168,12 @@ If the user asks for cover art, avatar, banner, or album art, reuse the same Thr
 - Before generating any cover image, draft the exact cover prompt and ask the user to confirm or revise it. Do not start cover generation until the user explicitly confirms the prompt.
 
 For song covers, choose one clear visual metaphor that fits the track: river mist, bamboo slips, moonlit corridor, command desk, seal emblem, quiet travel, court scene, or character-themed symbolism.
+
+## Acceptance and handoff
+
+Apply the [shared review scope](../../CODEX.md#review-scope-for-long-form-instrumental-projects) before item-level waits. Use [listening and editing](../three-kingdoms-music-review/SKILL.md) on originals, edits, chapter joins and master. Check theme, fatigue, level jumps, natural decays and unwanted restarts. Maintain a sample-accurate cue sheet from the selected edits and actual overlaps. Compare chapter and song starts against the rendered soundtrack before rounding public timecodes. Document all listening gaps. A chapter or film approval covers that version only.
+
+At long-form completion, proactively offer [two vertical concepts](../three-kingdoms-music-shorts/SKILL.md) with an option to skip. Await selection before production. Route both packages to [YouTube release checks](../yt-publish-strategy/SKILL.md).
 
 ## STEP 5: Maintain a Reusable Release Record
 
@@ -195,7 +201,7 @@ If the provider assigns a filename, preserve that provider-original filename and
 
 **Approval state is a field, and it defaults to pending.** Distinguish `pending_user_confirmation` from `user_approved`, and never set the latter on the user's behalf. Improvements are not approvals: when a user reports something is better, that is progress on the previous defect, not a statement that the current candidate is accepted. A track that passes every measurement and has never been listened to is still pending.
 
-**The user's listening is the binding gate.** Measurements establish that nothing measurable is wrong. They cannot establish that a room, a pair of earphones and a listener at bedtime find it right. Keep both facts: the measurement is a pass, the gate is open, and neither substitutes for the other.
+**At the chosen review boundary, the user's listening is the binding gate.** Measurements establish that nothing measurable is wrong. They cannot establish that a room, a pair of earphones and a listener at bedtime find it right. Keep both facts: the measurement is a pass, the gate is open, and neither substitutes for the other.
 
 **Designate an intent, then let the judgment follow from it.** When the user describes an atmosphere rather than a specification, record the intent in the project file as the criterion that later decisions are measured against. This prevents a specific, checkable failure: framing an atmosphere as a set of per-device playback paths or usage instructions, which converts a mood into a manual. Every processing decision then answers one question — how does this bring the listening closer to the stated intent — and a decision that cannot answer it is not made, however technically correct it looks.
 

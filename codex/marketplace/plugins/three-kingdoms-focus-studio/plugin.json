@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "three-kingdoms-focus-studio",
-  "version": "1.8.0",
-  "description": "三國主題音樂的企劃、純器樂提示詞、角色人聲單曲、候選審查、章節拼接、封面與 YouTube 發布策略。保存人工核准與來源紀錄；內附上游 2026-09-30 的歷史研究資料，實際使用前查核最新政策。內建 minimax-design MCP 執行層參考與量測工具，並新增整部上傳影片製作章節。",
+  "version": "1.9.0",
+  "description": "三國音樂企劃、直接聽審、修剪複聽、長片合成、直式 Shorts 與 YouTube 發布。支援逐首、章節或成片審閱。",
   "author": {
     "name": "Travis Chen"
   },
@@ -15,8 +15,8 @@
     "com.openai": {
       "interface": {
         "displayName": "三國音樂工作室",
-        "shortDescription": "三國音樂、影片製作與 YouTube 發布流程",
-        "longDescription": "三國主題音樂的企劃、純器樂提示詞、角色人聲單曲、候選審查、章節拼接、封面與 YouTube 發布策略。保存人工核准與來源紀錄；內附上游 2026-09-30 的歷史研究資料，實際使用前查核最新政策。內建 minimax-design MCP 執行層參考與量測工具，並新增整部上傳影片製作章節（背景循環片、波形疊加、章節名與書法標題、分章合成與幀級驗證）。",
+        "shortDescription": "三國音樂聽審、長片製作與宣傳 Shorts",
+        "longDescription": "三國音樂企劃、直接聽審、修剪複聽、長片合成、直式 Shorts 與 YouTube 發布。支援逐首、章節或成片審閱。依環境的音訊輸入能力記錄聽感，保留原始 WAV，從長片提出兩個直式故事。分別確認長短片排程、相關影片及置頂留言。另支援角色人聲單曲、循環動畫與頻譜合成。",
         "developerName": "Travis Chen",
         "category": "Productivity",
         "capabilities": [
@@ -26,7 +26,7 @@
         "defaultPrompt": [
           "幫我做一支 60 分鐘的三國志讀書專注音樂 YouTube 影片，含封面和 15 秒循環影片",
           "我要做諸葛亮的角色單曲 MV，幫我從歌詞走到分鏡圖和 YouTube Short",
-          "幫我審查這批三國志專注音樂的候選音檔，確認段落銜接和技術品質"
+          "從我的三國音樂長片聽選 30 秒，給我兩個多貓互動的 Shorts 方案，選好再製作。"
         ],
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/icon.png"

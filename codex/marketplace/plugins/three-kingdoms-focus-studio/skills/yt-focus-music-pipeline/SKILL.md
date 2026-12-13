@@ -3,7 +3,7 @@ name: yt-focus-music-pipeline
 description: >-
   統籌三國志 YouTube 專注音樂影片與音樂發布流程的單一入口。當使用者想做長時間專注音樂、
   角色人聲單曲 MV、專輯曲目，或需要從構思走到「已核准的音樂 prompt + 封面 + 章節圖 +
-  循環影片 + 可上架文案」整套發布包時使用。負責分流到六個專門 skill、擋下必須人工確認的
+  循環影片 + 可上架文案」整套發布包時使用。支援聽審剪輯、成片審閱和長片衍生 Shorts，負責分流到專門 skill、擋下必須人工確認的
   閘門、並管理 skill 之間的交接契約。若使用者只想要單一步驟（例如只寫 prompt、只做審查），
   直接呼叫對應 skill 即可，不必走本流程。
 ---
@@ -27,6 +27,7 @@ Read [Codex runtime guidance](../../CODEX.md) before using this skill. Resolve b
 | `three-kingdoms-video-project` | `skills/three-kingdoms-video-project/` | 角色導向的專案包、規格閘門、master prompt、候選審查、章節音訊拼接、兩階段封面 |
 | `music3-instrumental-prompts` | `skills/music3-instrumental-prompts/` | 純器樂 Music 3.0 Structured Caption 撰寫（templates/ + references/） |
 | `three-kingdoms-music-review` | `skills/three-kingdoms-music-review/` | prompt 與音檔的審查 QA，附 `scripts/measure_audio.py` |
+| `three-kingdoms-music-shorts` | `skills/three-kingdoms-music-shorts/` | 純音樂長片選段、兩案提案、直式動畫與成片驗收 |
 | `three-kingdoms-vocal-single` | `skills/three-kingdoms-vocal-single/` | 角色人聲單曲、歌詞與發音鎖、分鏡圖、YouTube Short 分支 |
 | `audio-reactive-waveform` | `skills/audio-reactive-waveform/` | 用小型頻譜資料在成片渲染時疊加波形，也支援剪輯器用的透明素材 |
 | `yt-publish-strategy` | `skills/yt-publish-strategy/` | **YouTube 發布策略**：標題與關鍵字選詞、說明結構、hashtag 使用、AI 揭露義務、YPP 變現合規、競爭者基準 |
@@ -80,6 +81,8 @@ MCP 執行層**不取消**任何閘門。創意核准 ≠ 供應商執行授權�
 
 ## 分流
 
+先查目前授權、使用者最新指示與已採用版本。依 [共用審閱模式](../../CODEX.md#review-scope-for-long-form-instrumental-projects) 執行 A 逐首、B 章節或 C 成片審閱。模式與下列製作路徑分開記錄。預設先逐首確認代表曲，曲目與風格定案後建議切換為 C；使用者已明確選定此預設且委託整片時沿用。只在委託範圍內代選和製作。
+
 先讀使用者的第一句話，再決定路徑。**不要**在需求已經夠具體時硬跑一輪問卷。
 
 ### 路徑 A — 長時專注音樂影片（純器樂，預設路徑）
@@ -95,19 +98,20 @@ MCP 執行層**不取消**任何閘門。創意核准 ≠ 供應商執行授權�
   → 音樂 prompt：music3-instrumental-prompts 撰寫
   → three-kingdoms-music-review 審查確切最終 payload，保存版本化報告
   → 「prompt 已確認」後，依已核准的供應商、設定與候選數立即生成（MCP 執行層）
-  → 音檔來源驗證，再審查 technical / listening / continuity
-  → 候選選曲核准（使用者指定；代理只給 `agent-recommended`）
+  → 音檔來源驗證，再依聽審流程分開記錄量測、實聽與銜接，必要時另存剪輯版並複聽
+  → 依模式記錄候選推薦、授權代選或使用者核准
   → 章節拼接：video-project 的 chapter audio assembly
-  → 封面圖兩階段：無文字母版 → 有標題成品（封面 prompt 需先確認；兩個階段各自需獨立核准）
+  → 封面圖兩階段：無文字母版 → 有標題成品（依審閱模式分別保留確認或代選紀錄）
   → 15 秒循環影片：MiniMax-H3，以已核准封面為首幀；產出後剝音軌 + 量測循環接縫
   → 整片合成：按 video-project 的 Full-length video production，需要波形時使用頻譜資料串流疊加
-  → 發布文案 + 置頂留言 + 歸檔紀錄
+  → 長片完成後主動提出兩個 Shorts 創意，使用者可略過、選一或兩案
+  → 分別準備長短片發布文案 + 置頂留言草稿 + 歸檔紀錄
   → 交付前 QC
 ```
 
 ### 路徑 B — 角色人聲單曲 MV
 
-觸發：角色歌、有人聲、有歌詞、YouTube Short 或三分鐘完整 MV。
+觸發：角色歌、有人聲、有歌詞、人聲單曲 YouTube Short 或三分鐘完整 MV。
 
 **主導 skill：`three-kingdoms-vocal-single`**
 
@@ -130,6 +134,10 @@ MCP 執行層**不取消**任何閘門。創意核准 ≠ 供應商執行授權�
 
 先檢查專案包現況再往下走。修訂時保留目前已核准或候選的版本，另開新版本，回到對應的核准閘門。
 
+### 長片衍生宣傳 Shorts
+
+純音樂長片的直式預告直接交給 [三國音樂直式短片](../three-kingdoms-music-shorts/SKILL.md)。可從已完成長片單獨開始。先提案，等選定方案、授權及費用確認再生成。若只要求上架，直接走發布路徑。兩片獨立驗收，共用曲名與時間碼對照表。
+
 ### 路徑 D — 發布策略（標題、說明、關鍵字、變現合規）
 
 觸發：使用者要上架影片、調整標題或說明、選關鍵字或 hashtag、確認 YPP／變現資格、
@@ -139,6 +147,7 @@ MCP 執行層**不取消**任何閘門。創意核准 ≠ 供應商執行授權�
 
 ```
 需求分流
+  → 先讀長短片發布核對表；以下長片規範不套用到直式故事短片
   → 讀 SKILL.md 的硬性規則 R1–R8（標題結構、片長、搜尋匹配句、創作筆記、hashtag、AI 揭露）
   → 標題選詞：references/title-keyword-strategy.md（實測競品數據 + 可套用範本）
   → 說明撰寫：templates/description-template.md（分層範本：搜尋匹配句 / 正文 / 創作筆記 / 章節 / hashtag）
@@ -176,7 +185,7 @@ MCP 執行層**不取消**任何閘門。創意核准 ≠ 供應商執行授權�
 
 ## 硬性閘門（不可自行跨越）
 
-以下每一個都必須取得使用者的明確確認才能往下走。代理給建議不等於使用者核准。先核對既有紀錄；相同版本與範圍的核准直接沿用，不重複詢問。
+以下為逐項確認規則。B、C 模式下已明確委託的中間項目依共用審閱模式處理，未委託項目仍逐項確認。代理給建議不等於使用者核准。先核對既有紀錄；相同版本與範圍的核准直接沿用，不重複詢問。
 
 1. **規格閘門 `確認規格`** — 動任何 prompt 或生成任何圖之前，先用繁體中文總結已定案的設計並取得此明確回應。
 2. **`prompt 已確認`（音樂）** — 音樂 prompt 先經**確切 payload 審查**（不是概念描述），再取得核准。
@@ -188,7 +197,7 @@ MCP 執行層**不取消**任何閘門。創意核准 ≠ 供應商執行授權�
 6. **人工審查保留** — 使用者保留最終核准權。審查者的建議不得自動變更已選候選、核准 prompt、重新生成、置入或發布。
 7. **貓咪在場** — 自 S02-P04 起**每支影片都要有貓**，這是頻道層面的硬規則，
    不是每支片各自決定的創意選項。規格閘門就要宣告分派：
-   封面哪一隻、每張章節圖哪一隻、哪些留輪替庫；**每支影片同一時刻最多 1 隻貓**，
+   封面哪一隻、每張章節圖哪一隻、哪些留輪替庫；**長片封面和各章循環同一時刻最多 1 隻貓**（宣傳 Shorts 允許多貓同框互動），
    且貓**必須有動作**（甩尾／抬頭／伸懶腰／蹭柱子），不明顯但可觀察。
    11 隻貓全是**頻道永久資產**，各自鎖定外觀／性格／固定動作家族，
    **要改就升版、舊版保留**；花名冊在上一支發布包的 `character-assets/manifest.md`。
@@ -322,7 +331,7 @@ Hook 本身只做 0.05～0.5 秒就能完成的量測；**完整的最終驗證�
 
 ## 不做的事
 
-- 不在本地生成音樂。這個套件產出的是 prompt、規格、審查、交接，以及**由已核准外部音檔做的本地確定性章節拼接 WAV** — 拼接必須標示為 `assembly from supplied external results`，不得描述為本地生成音樂。原始音檔由外部供應商生成，可由使用者提供或經已授權工具取得。
+- 可將已取得的原始 WAV 另存修剪試聽版，記錄來源與剪點。不在本地生成音樂。這個套件產出的是 prompt、規格、審查、交接，以及**由已核准外部音檔做的本地確定性章節拼接 WAV** — 拼接必須標示為 `assembly from supplied external results`，不得描述為本地生成音樂。原始音檔由外部供應商生成，可由使用者提供或經已授權工具取得。
 - 只對實際取得或本地渲染並驗證的檔案宣稱已產出；透明頻譜條 MOV 必須標明為由提供音樂驅動的本地視覺化，不是生成新音樂或外部影片。只有實際工具結果、供應商任務狀態或經驗證的來源檔案，才能支持已生成音訊或影片的陳述。
 - 不把 MCP 產生的音訊說成「本地生成」。MCP 產物仍由 MiniMax 模型產生；本地的部分只有拼接、正規化與量測。
 - 不跨越上面任何一個硬性閘門。

@@ -4,7 +4,7 @@
   "ported_date": "2026-10-05",
   "name": "three-kingdoms-focus-studio",
   "source_version": "1.4.0",
-  "codex_version": "1.8.0",
+  "codex_version": "1.9.0",
   "files": [
     {
       "source_path": ".minimax-plugin/plugin.json",
@@ -108,7 +108,7 @@
       "source_path": "skills/three-kingdoms-focus-music/SKILL.md",
       "source_sha256": "bf446511c3fdecb118fd2514463d258768f302eb2ae4e81831c638e8c78cacef",
       "codex_path": "skills/three-kingdoms-focus-music/SKILL.md",
-      "codex_sha256": "bbe6623ea1de6c48f6cddb8604e9c7d23d4956f38aeb662b538527e11e887b3f",
+      "codex_sha256": "928c034bc7e59198240a4862fc64743f951080f5908813cf8945d6d92b698bae",
       "change": "adapted"
     },
     {
@@ -122,7 +122,7 @@
       "source_path": "skills/three-kingdoms-music-review/SKILL.md",
       "source_sha256": "947463df2b594cd1310f5bd83efcbeb7ca6e30795fa445843f8de4fbed2a2385",
       "codex_path": "skills/three-kingdoms-music-review/SKILL.md",
-      "codex_sha256": "ec60ee1514c484d81bcf64c9cf5c2c8f376d70d400a9cefa834e3fe393e0b8aa",
+      "codex_sha256": "bb8e4c3b83cd06fa083892ae5c01ca885f5f2f513536c45d090c67a42fd9f24a",
       "change": "adapted"
     },
     {
@@ -150,7 +150,7 @@
       "source_path": "skills/three-kingdoms-video-project/SKILL.md",
       "source_sha256": "6a477f97f80f0a407c9431d73aafc29494d1cfd66ef4bb1f0c316304310851b2",
       "codex_path": "skills/three-kingdoms-video-project/SKILL.md",
-      "codex_sha256": "8e10bba40f627c8ac6bbe7e8ca6f6570013526ef74d2d5c384bd598f38b817a4",
+      "codex_sha256": "d41e9bc70aac0734f97ad06e58e6b97156ebf7fdc0f6b717d597b37f2d42670c",
       "change": "adapted"
     },
     {
@@ -164,14 +164,14 @@
       "source_path": "skills/yt-focus-music-pipeline/SKILL.md",
       "source_sha256": "aa2737ca1be5afcc15f5851ad76ee83410bd4e3fce2326023e47906dda8ec9e0",
       "codex_path": "skills/yt-focus-music-pipeline/SKILL.md",
-      "codex_sha256": "f3c3bdf5379b0f2e93f5d4a1ea9f864ccbee83e90cc6dfc0bbe6ef67926b3701",
+      "codex_sha256": "6841d74e52c989e3eaa3119d12997c9438345e76160bece5567ad3069bd8281a",
       "change": "adapted"
     },
     {
       "source_path": "skills/yt-publish-strategy/SKILL.md",
       "source_sha256": "675c6a26e73f04ad415880d95efbecc38c76a87a3629ee34ce40592a9c2e726f",
       "codex_path": "skills/yt-publish-strategy/SKILL.md",
-      "codex_sha256": "2d4ddca968397890fd2c174594a8c0f5e0047d8c02c74c58654e8c98294b3126",
+      "codex_sha256": "fb8e4fd79d2fd5fd5368162e789c7d5a43c73bd43bf282dcaa2ff4213f66ed40",
       "change": "adapted"
     },
     {
@@ -207,21 +207,21 @@
       "source_path": null,
       "source_sha256": null,
       "codex_path": ".codex-plugin/plugin.json",
-      "codex_sha256": "9fd6fc07bc38dfa64e9f06ebf1b51762f2e78b4ad6c603cdb5aee03426886184",
+      "codex_sha256": "0dca0072332b5f21ec6dc87134278622877a9dfa4b549f58ac916fc32f2b1323",
       "change": "adapted"
     },
     {
       "source_path": null,
       "source_sha256": null,
       "codex_path": "CODEX.md",
-      "codex_sha256": "70bdf3d4121365aa0a6735c706674d6f4fdf0e0cf26aa40fbaf6b8b068943330",
+      "codex_sha256": "fc0c24eef60ea483823ac91ff23cc6ca2134306df061b698d4d7db1f866f8fe7",
       "change": "adapted"
     },
     {
       "source_path": null,
       "source_sha256": null,
       "codex_path": "README.md",
-      "codex_sha256": "c24667f96bd131154cfdf32709c14f16fbf5c1cf4031d8c7a5bf85f38934af10",
+      "codex_sha256": "eb11fa1c4bab52000421a418dd44b5fd87cefb1e68bf7ca3eb828e89d7b8eb71",
       "change": "adapted"
     },
     {
@@ -235,7 +235,7 @@
       "source_path": null,
       "source_sha256": null,
       "codex_path": "plugin.json",
-      "codex_sha256": "585e165f9dd347ce4fe126b477b69c33d98c23a0a65e58a877feb75bb31dbb5c",
+      "codex_sha256": "136d7d92e68dafd867065c57693b39e2dc676c71c4822900a167b1dc7f131c83",
       "change": "adapted"
     },
     {
@@ -333,7 +333,7 @@
       "source_path": null,
       "source_sha256": null,
       "codex_path": "skills/three-kingdoms-music-review/agents/openai.yaml",
-      "codex_sha256": "d62a7cd9db0f547bdaaec17629bce2451e30f55318c48be5d71d0e307c8c091d",
+      "codex_sha256": "7467504b04a50d7a7e452d3ca8939dd9ac9b7ed0f709a86d6f50003d66647386",
       "change": "adapted"
     },
     {
@@ -375,7 +375,7 @@
       "source_path": null,
       "source_sha256": null,
       "codex_path": "skills/yt-focus-music-pipeline/agents/openai.yaml",
-      "codex_sha256": "6b4687cfe57ee731a4926e0699f997fe3a9b710f88a67afdd0ec5d261990c3b8",
+      "codex_sha256": "7a2127064acd81800a0be268a0b97a12ff2f92fd2263de04aada41ee1c5dc41a",
       "change": "adapted"
     },
     {
@@ -426,7 +426,56 @@
       "codex_path": "skills/audio-reactive-waveform/references/direct-compositing.md",
       "codex_sha256": "32c504a7de4708eb92d4dd6716400c76fbef96781d8cb639d09a7fc26fc26a6c",
       "change": "codex_native_not_in_source"
+    },
+    {
+      "source_path": null,
+      "source_sha256": null,
+      "codex_path": "skills/audio-reactive-waveform/UPSTREAM.json",
+      "codex_sha256": "9dd53cc02b3e25d111af2b2286d9639a0824b804fe1c764c4825a5f4547dab42",
+      "change": "codex_native_not_in_source"
+    },
+    {
+      "source_path": null,
+      "source_sha256": null,
+      "codex_path": "skills/three-kingdoms-music-review/scripts/trim_wav.py",
+      "codex_sha256": "0e00caf540b30e5faac4a7ac3dd37fc531bfe9e50b97a8c650c492b06e82ed66",
+      "change": "codex_native_not_in_source"
+    },
+    {
+      "source_path": null,
+      "source_sha256": null,
+      "codex_path": "skills/three-kingdoms-music-review/templates/listening.md",
+      "codex_sha256": "17bd1a1979a2608ccef5e6871c49de626d0bef3713ed99963fe507638fc66e6d",
+      "change": "codex_native_not_in_source"
+    },
+    {
+      "source_path": null,
+      "source_sha256": null,
+      "codex_path": "skills/three-kingdoms-music-shorts/SKILL.md",
+      "codex_sha256": "8fcd24ca7ceec32b7558aa8e262fa443abacfa4489fe6e308ca7525553d8cc13",
+      "change": "codex_native_not_in_source"
+    },
+    {
+      "source_path": null,
+      "source_sha256": null,
+      "codex_path": "skills/three-kingdoms-music-shorts/agents/openai.yaml",
+      "codex_sha256": "170ea9ed071756da47df82a8d8d59e7a56e9e386fab408085e1a7d1f63ae96ac",
+      "change": "codex_native_not_in_source"
+    },
+    {
+      "source_path": null,
+      "source_sha256": null,
+      "codex_path": "skills/three-kingdoms-music-shorts/scripts/check_short.py",
+      "codex_sha256": "44ffc49837879d3f542a8a49fc0140f8e7512c321fccb4f34617370fc32bb526",
+      "change": "codex_native_not_in_source"
+    },
+    {
+      "source_path": null,
+      "source_sha256": null,
+      "codex_path": "skills/yt-publish-strategy/templates/paired-release.md",
+      "codex_sha256": "d783548c00235ea74fd47ef847e36138e7ad05f22be95dd8a4b7149f5d233003",
+      "change": "codex_native_not_in_source"
     }
   ],
-  "revision_date": "2026-10-22"
+  "revision_date": "2026-12-13"
 }

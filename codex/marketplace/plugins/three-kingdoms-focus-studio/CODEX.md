@@ -11,11 +11,28 @@ Use the installed files below, even when older global skills have matching names
 | Character-led project, covers and chapter images | [three-kingdoms-video-project](skills/three-kingdoms-video-project/SKILL.md) |
 | Instrumental caption | [music3-instrumental-prompts](skills/music3-instrumental-prompts/SKILL.md) |
 | Prompt, technical, listening or continuity review | [three-kingdoms-music-review](skills/three-kingdoms-music-review/SKILL.md) |
+| Long-form instrumental to vertical Shorts | [three-kingdoms-music-shorts](skills/three-kingdoms-music-shorts/SKILL.md) |
 | Character vocal single and storyboards | [three-kingdoms-vocal-single](skills/three-kingdoms-vocal-single/SKILL.md) |
 | Direct waveform compositing and transparent editor overlays | [audio-reactive-waveform](skills/audio-reactive-waveform/SKILL.md) |
 | YouTube metadata and policy checks | [yt-publish-strategy](skills/yt-publish-strategy/SKILL.md) |
 
 Resolve a skill's `references/`, `templates/` and `scripts/` relative to that skill directory. Keep generated project files in the user's workspace, outside the installed plugin. `SKILL.cn.md` and `meta.yaml` are retained upstream companion material; `SKILL.md` is the executable workflow entrypoint.
+
+## Review scope for long-form instrumental projects
+
+Read the project record first. Apply this section to all bundled skills including direct invocations. It takes precedence over the individual per-asset waiting steps below those skills' headings. Keep all technical, listening, provenance, prompt and safety checks in every mode.
+
+1. Start in A. Confirm the brief, review the exact representative prompt, obtain generation authorization and present the original and any edited representative. Record the exact selected file, approved style, listening evidence and arrangement constraints.
+2. Recommend C for the remainder once the representative and style are accepted. Record the user's chosen mode and delegated scope once, including any previously confirmed standing choice. Approval of one track alone does not delegate a batch. Use A when scope is absent. A request for a single step stays a single step.
+3. Store mode, authorization wording, assets/chapters covered, provider, settings, candidate limits, paid budget and stop point in the project record. On changes preserve all prior approvals, versions and data. Apply new scope only going forward. Reconfirm only material changes outside the authorization.
+
+| Mode | Decisions delegated within scope | Next owner review |
+|---|---|---|
+| A 逐首審閱 | Recommend only. Follow per-item confirmation steps. | Each prompt, selection and asset |
+| B 章節審閱 | Review prompts, generate within authorization, listen, select, trim and assemble a chapter. | Each chapter WAV and transition before proceeding |
+| C 成片審閱 | B plus chapter transitions, master, covers, chapter art, loops, waveform and full render as authorized. | Review the finished long video and unresolved issues before release |
+
+In B/C, replace per-item approval waits for **delegated** decisions with a recorded `delegated-selection` (version, reason, evidence, scope). It may feed the next internal stage including the next anchor, chapter assembly or render. Reserve `user-approved` for the user's explicit decisions. Never mark an unassessed item as heard. If audio input is unavailable, seek human evidence before committing an unheard selection. Stop on unresolved defects or changed creative direction. Delegation never expands paid execution authority. Keep provider cost confirmations, final film acceptance, Shorts production, upload, public scheduling and public comments distinct. Reuse existing explicit authorization for each without asking twice.
 
 ## Approval and evidence
 
