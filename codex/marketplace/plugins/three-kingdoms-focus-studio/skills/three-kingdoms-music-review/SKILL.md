@@ -5,6 +5,8 @@ description: Review Three Kingdoms focus-music prompts, generated audio candidat
 
 # Three Kingdoms Music Review
 
+新音樂預設最新正式 Lyria（最低 Lyria 4）。先讀[版本與候選查核](../yt-focus-music-pipeline/references/lyria.md)，逐首執行送出前及候選檢查。無法驗證時暫停，保留既有錄音。
+
 Read [Codex runtime guidance](../../CODEX.md) before using this skill. Resolve bundled skills and resources relative to this installed package.
 
 

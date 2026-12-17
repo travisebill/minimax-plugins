@@ -5,6 +5,8 @@ description: Write high-quality instrumental (no-vocal) prompts for MiniMax Musi
 
 # Music 3.0 Instrumental Prompt Writer
 
+新音樂預設最新正式 Lyria（最低 Lyria 4）。先讀[版本與候選查核](../yt-focus-music-pipeline/references/lyria.md)，逐首執行送出前及候選檢查。無法驗證時暫停，保留既有錄音。 下列 Music 3.0 格式只用於使用者另行指定且專案允許的 MiniMax 工作。
+
 Read [Codex runtime guidance](../../CODEX.md) before using this skill. Resolve bundled skills and resources relative to this installed package.
 
 

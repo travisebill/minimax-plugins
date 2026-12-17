@@ -6,11 +6,13 @@ description: >-
   roughly three-minute full-song video branch and/or a 20–45 second YouTube
   Short branch, including approved storyboard images for external video
   generation. Use for character songs; provider-selectable music branches
-  include MiniMax Music 3.0 and Google Gemini API / Lyria 3.5. Do not use for
+  include MiniMax Music 3.0 and the latest official Lyria via Flow Music or Gemini API. Do not use for
   instrumental long-form mixes or generic non-Three-Kingdoms music.
 ---
 
 # Three Kingdoms Vocal Single
+
+新音樂預設最新正式 Lyria（最低 Lyria 4）。先讀[版本與候選查核](../yt-focus-music-pipeline/references/lyria.md)，逐首執行送出前及候選檢查。無法驗證時暫停，保留既有錄音。
 
 Read [Codex runtime guidance](../../CODEX.md) before using this skill. Resolve bundled skills and resources relative to this installed package.
 
@@ -26,7 +28,7 @@ clips are allowed.
 The Skill owns discovery, lyrics, specifications, reusable English prompts,
 storyboard-image generation, storyboard approval records, copy-ready handoff
 materials, and QA. The selected external generator—MiniMax Design, MiniMax Music 3.0
-API/runtime, or Google Gemini API / Lyria 3.5—remains responsible for music
+API/runtime, or the latest official Lyria via Flow Music or Gemini API—remains responsible for music
 generation and song candidate selection; video generation, clip assembly,
 caption post-production, and publication also remain external. Never claim that
 this Skill generated, mixed, assembled, uploaded, or published external media.
@@ -121,15 +123,9 @@ interpretation remains creative content.
   singing reference audio when available. State consistency as a target, never
   as a guarantee of identical generated timbre.
 
-- Google Gemini API / Lyria 3.5 is an optional music-generation branch:
-  `lyria-3.5` creates full songs and `lyria-3-clip-preview` creates fixed
-  30-second tests. It accepts documented text or text-plus-image inputs, not
-  audio-reference conditioning. Its singer is descriptive and may vary between
-  calls, so it cannot satisfy a hard fixed-singer requirement by itself. When
-  stable character singing identity is required, route to a generator that
-  explicitly supports authorized audio conditioning or keep Lyria as a
-  musical/arrangement candidate only. Never represent a voice anchor as
-  deterministic Lyria conditioning.
+- Latest official Lyria is the default. If a fixed singer is mandatory,
+  disclose that descriptive direction and references cannot guarantee
+  identity. Hold final selection until the requirement is resolved.
 
 - Playlist curation and cover production are outside this Skill's core. Keep
   single-song metadata ready for a future playlist workflow and hand off cover
@@ -302,7 +298,7 @@ English; `lyrics-v1.md` preserves the actual selected sung language.
    keeping the master context, exact lyrics, section structure, and generation
    settings auditable. For MiniMax Music 3.0 it must contain separate
    `lyrics / input` and `music description / instructions` payloads; for
-   Lyria it must contain one `input` payload, `model-id`, and the requested
+   Lyria it must contain the exact Flow prompt or API request, `model-id`, and the requested
    output settings. Both branches must record the character voice profile,
    language and pronunciation guidance, complete arrangement arc, high-impact
    negative sound boundaries, API or UI settings, and a copy-ready delivery
@@ -323,43 +319,15 @@ copy-ready rendering of it for easy handoff, but any mismatch must be resolved
 against `master-prompt-v1.md`.
 
 
-### Google Gemini API / Lyria 3.5 music-prompt construction
+### Google Flow Music and Gemini API
 
-When this provider is selected, record
-`generator-interface: Google Gemini API / Lyria 3.5` and do not map the
-MiniMax two-field payload onto Lyria.
-
-- Use `model-id: lyria-3.5` for the full-song branch. Use
-  `lyria-3-clip-preview` only for a fixed 30-second prompt test, never as the
-  final full-song source.
-- Build one copy-ready `input` prompt, or a text-plus-image input list with
-  up to 10 approved visual references. Keep musical directions in English and
-  preserve the exact approved lyrics in the selected sung language with
-  section tags such as `[Verse]`, `[Chorus]` and `[Bridge]`. Include
-  duration wording and timestamps as guidance for the song structure.
-- Include the fictional singer's register, timbre, diction, phrasing, breath,
-  vibrato, harmony and section-specific delivery as descriptive instructions,
-  but record `voice-control: descriptive-only` and
-  `reference-audio-conditioning: unsupported-in-documented-input`. Do not
-  name or imitate a real singer. If fixed identity is a hard requirement,
-  stop the Lyria final branch and ask the user to accept the limitation or
-  choose another authorized workflow.
-- Use the Python `google-genai>=2.3.0` SDK with `GEMINI_API_KEY`, or the
-  documented REST interface, only when the user explicitly requests local
-  execution. Otherwise hand off the prompt and settings; never put the key in
-  project files.
-- Preserve Base64-decoded `output_audio.data` and returned `output_text`
-  when present. The default output is MP3; if WAV is requested through the
-  current official `response_format` schema, inspect the bytes and record
-  actual format, duration and 44.1 kHz stereo properties when available.
-- Treat every call as an independent candidate because results can vary and
-  multi-turn editing/refinement is not supported. Do not use interaction
-  history as if it were voice locking. Record the SynthID watermark and the
-  provider safety boundary: named artist voices and copyrighted lyrics are not
-  acceptable requests.
-
-See the [Lyria 3.5 music-generation guide](https://ai.google.dev/gemini-api/docs/music-generation)
-and [Interactions API](https://ai.google.dev/gemini-api/docs/interactions-overview).
+Follow the [Lyria checklist](../yt-focus-music-pipeline/references/lyria.md).
+Preserve approved lyrics verbatim, section order, language, tonal pronunciation,
+fictional vocal character, arrangement, dynamic arc and ending. Distinguish
+sung text from performance directions in the selected interface. Use only
+authorized references supported by that interface. Avoid named artist voices
+and unauthorized lyrics. Check pronunciation and vocal consistency by listening
+to every complete candidate. Record revisions as separate results.
 
 ### MiniMax Music 3.0 music-prompt construction
 
@@ -537,9 +505,8 @@ settings needed to reproduce or audit the request. For MiniMax Music 3.0,
 also record the measured combined text-token count when available, the
 `input`/`instructions` mapping, seed, `max_new_tokens` or
 `audio_duration`, `response_format`, streaming mode, actual returned format,
-and the external candidate-review state. For Lyria, record the exact `input`
-text or multimodal-input manifest, requested `response_format`, actual
-returned format, actual duration, `output_text` capture status, and the
+and the external candidate-review state. For Lyria, record the exact Flow prompt and settings or API
+request, selected and returned model evidence, actual format, duration and
 external candidate-review state. Never mark a prompt `approved` as an audio
 result; `audio-approved` still requires human review of a returned candidate.
 For Traditional Chinese or another tonal language, also record the
@@ -563,8 +530,8 @@ the actual substituted payload(s), not a template with unresolved placeholders.
 Use three candidates by default for the first song-generation pass unless the
 specification records a different count. Send the identical approved provider
 payload to every candidate; for MiniMax this means both lyrics and music
-description, while for Lyria it means the single `input` payload and the same
-image references. Vary only a supported seed or explicitly recorded variation
+description, while for Lyria it means the exact prompt, settings and authorized
+references. Vary only a supported seed or explicitly recorded variation
 setting. Do not change lyrics, pronunciation notes, section order, voice
 profile or arrangement between candidates. A changed payload creates a new
 prompt version and a new review set.
@@ -787,9 +754,8 @@ settings. For MiniMax Music 3.0, include the complete `lyrics / input` and
 `music description / instructions` fields; if the destination only exposes
 one text box, render the two fields with visible labels, measure the UI's
 actual limit, and preserve the two-field source artifact for audit. For Lyria,
-include `model-id`, the single `input` text or multimodal input manifest,
-the optional image references, the Interactions API/REST path and the actual
-output metadata when a candidate exists.
+include verified model information, the exact Flow settings and prompt or
+API request, authorized references and actual output metadata when available.
 
 For a `frame-pair` branch, the user supplies each clip's start-frame and
 end-frame together with the matching video handoff prompt. The same approved
@@ -808,8 +774,8 @@ failure modes and the output retrieval procedure are in
 When no such tool is available, the user manually supplies this package to the
 selected external generator. The Skill does not upload files, and does not
 report external generation as completed merely because prompts or images exist.
-Local Lyria execution is reported only after an explicit request, a configured
-`GEMINI_API_KEY`, and a recorded returned candidate.
+Report Lyria execution only with authorization and a verified returned
+candidate. API credentials stay in the environment.
 
 On either route, never claim a video exists before a real file has been
 produced and verified. `audio: false` on the MCP does **not** guarantee a
@@ -843,7 +809,7 @@ Before `package 已完成`, verify all of the following:
   specialized prompts;
 - `music-prompt-vN.md` contains the exact approved lyrics, selected interface
   and model ID, the provider-specific prompt schema (MiniMax's separate
-  payloads or Lyria's single `input` payload), Structured Caption or equivalent
+  payloads or Lyria's complete interface-specific request), Structured Caption or equivalent
   musical headings, voice and pronunciation guidance, section-level arrangement
   map, negative boundaries, measured prompt budget when applicable, and
   generation settings;
@@ -851,10 +817,9 @@ Before `package 已完成`, verify all of the following:
   `lyrics-vN.md`, `music description / instructions` contains `Global Metadata`,
   `Vocal Details`, and `Arrangement`, and the API or Diffusers field mapping is
   recorded without mixing interfaces;
-- when targeting Lyria, the manifest records `lyria-3.5` for a full-song
-  request or `lyria-3-clip-preview` for a 30-second test, preserves the single
-  `input` payload and actual output metadata, and does not claim fixed-singer
-  or audio-reference conditioning;
+- when targeting Lyria, the manifest records verified release, selected
+  and returned model, approved references and actual output metadata,
+  without claiming deterministic singer identity;
 - when external candidates are generated, `music-generation-manifest-vN.md`
   records one prompt-locked entry per candidate with payload hashes, model or
   interface, seed/settings, output path/hash and review state;

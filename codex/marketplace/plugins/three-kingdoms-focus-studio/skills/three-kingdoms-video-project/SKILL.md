@@ -7,11 +7,13 @@ description: >-
   Use for new or resumed Three Kingdoms focus-video concepts when the local
   deliverable is a reusable project package rather than locally generated music
   or video; approved chapter audio may be assembled locally from supplied tracks.
-  Supports provider-selectable music prompts for MiniMax Music 3.0 or Google
-  Gemini API / Lyria 3.5.
+  Supports provider-selectable music prompts for MiniMax Music 3.0 or the latest official
+  Lyria on Google Flow Music or the Gemini API.
 ---
 
 # Three Kingdoms Video Project
+
+新音樂預設最新正式 Lyria（最低 Lyria 4）。先讀[版本與候選查核](../yt-focus-music-pipeline/references/lyria.md)，逐首執行送出前及候選檢查。無法驗證時暫停，保留既有錄音。
 
 Read [Codex runtime guidance](../../CODEX.md) before using this skill. Resolve bundled skills and resources relative to this installed package.
 
@@ -50,7 +52,7 @@ approval vocabulary.
 
 Supported branches:
 
-- **`minimax-design` MCP** (preferred when the environment provides it): the
+- **`minimax-design` MCP** (only when MiniMax music is explicitly selected): the
   agent executes generation itself. `generate_music:music-3.0` with
   `params.mode: "instrumental"`, no `lyrics` field, and a minute-level timeline
   inside the prompt as the only length lever. `generate_image` for covers and
@@ -60,22 +62,15 @@ Supported branches:
   modes and the output retrieval procedure.
 - `MiniMax Music 3.0` hosted API / SGLang: retain the existing two-field
   `lyrics / input` plus `music description / instructions` workflow below.
-- `Google Gemini API / Lyria 3.5`: use `lyria-3.5` for a full song and
-  `lyria-3-clip-preview` only for a fixed 30-second prompt test. Use the
-  Interactions API with one text prompt or a text-plus-image input list.
-  Custom lyrics, section tags, timestamps, vocal direction and arrangement
-  belong in that prompt. Lyria accepts up to 10 image inputs as inspiration,
-  not as audio references. Its documented input does not expose audio-reference
-  conditioning or a fixed singer identity.
+- Google Flow Music (default) or separately authorized Gemini API on the latest
+  official Lyria. Verify the selected and returned models independently.
 - `manual/external`: use when the user supplies an audio file from another
   provider.
 
-Lyria generation may be executed locally only when the user explicitly asks for
-execution and `GEMINI_API_KEY` is available. Keep the key in the environment,
-never in prompts, manifests or release files; otherwise create a copy-ready
-handoff and do not report external audio as generated. See the [Lyria 3.5
-music-generation guide](https://ai.google.dev/gemini-api/docs/music-generation)
-and [Interactions API](https://ai.google.dev/gemini-api/docs/interactions-overview).
+For Flow, verify the authorized session and visible settings. For direct
+API execution require explicit authorization and a configured environment
+credential. Keep secrets out of all artifacts. If blocked, prepare the handoff
+and record the pending step.
 
 ### Execution mode and its authorization
 
@@ -84,7 +79,8 @@ creative approval:
 
 | `execution-mode` | Meaning | Authorization needed |
 |---|---|---|
-| `mcp` | the agent calls the provider through the MCP | the `prompt 已確認` gate already covers the approved provider, settings and candidate count; state the cost before any paid call |
+| `flow` | the agent uses the Flow Music interface | verify authorization for provider, settings, cost and candidate count |
+| `mcp` | the agent calls the provider through the MCP | same scope as Flow |
 | `api` | the agent calls a provider API directly | same as `mcp` |
 | `manual` | the user runs the generation and hands the files back | the delivery contract; report nothing as produced until a real file exists |
 
@@ -315,40 +311,15 @@ Create the prompt artifacts required by the project topology:
    not generate the songs.
 
 
-### Google Gemini API / Lyria 3.5 music-prompt construction
+### Google Flow Music and Gemini API
 
-When this provider is selected, record
-`generator-interface: Google Gemini API / Lyria 3.5` and keep the model branch
-explicit:
-
-- Full-song requests use `model-id: lyria-3.5`. Use
-  `lyria-3-clip-preview` only for a 30-second prompt experiment, never as the
-  final full-song or long-form source. Song duration is approximate and should
-  be guided with duration wording and timestamped sections, then measured from
-  the returned file.
-- Use the Interactions API request shape
-  `client.interactions.create(model=..., input=...)`. For Python, use
-  `google-genai>=2.3.0` and `GEMINI_API_KEY`; never hardcode the key.
-- Use English musical directions for genre, BPM, meter, key/scale, instruments,
-  mood, vocal state, structure, timestamps and hard boundaries. Preserve
-  approved lyrics in their selected language in the same prompt with tags such
-  as `[Verse]`, `[Chorus]`, `[Bridge]` or `[Instrumental]`. For focus
-  music, explicitly say instrumental only, no vocals, no spoken words and no
-  lyrics.
-- Optional visual references may be sent as up to 10 image inputs. They shape
-  inspiration only; they do not lock a singer or supply audio conditioning.
-- Save `output_audio.data` after Base64 decoding and preserve
-  `output_text` when returned. The default output is MP3; if WAV is requested
-  through the current official `response_format` schema, inspect the actual
-  bytes before recording the format and duration.
-- Treat each request as an independent candidate. The same prompt can vary,
-  multi-turn editing/refinement is not supported, and a voice description is
-  descriptive guidance rather than a fixed singer. Do not request a named
-  artist's voice or copyrighted lyrics; retain the SynthID watermark note.
-- For long-form focus music, generate independent short Lyria tracks and use
-  the existing chapter-audio assembly branch only after each source is
-  available and approved. Record candidate IDs, prompt/model metadata, source
-  format and actual duration for every segment.
+Apply the [Lyria checklist](../yt-focus-music-pipeline/references/lyria.md).
+Retain the complete interface-specific request, arrangement, timed sections,
+instrument hierarchy, intended duration and authorized references per cue.
+For songs, preserve approved lyrics, language and pronunciation guidance.
+Do not promise singer identity or exact duration. Use independent tracks for
+long-form releases. Verify the source, listen in full and assemble only after
+selection under the approved review mode. Measure the resulting duration.
 
 For MiniMax Music 3.0, treat each generated cue as a complete song of no more
 than five minutes, not as a request for the whole 60–75 minute mix. Keep the
@@ -515,13 +486,13 @@ tempo/key when measurable, and banned-sound boundaries. Record mismatches and
 retries as external results; approving a prompt never implies audio approval.
 
 The prompt artifact should include the applicable MiniMax Music 3.0, MiniMax
-Design, or Google Lyria 3.5 template, the chosen interface and model ID, and
+Design, or Google Lyria template, the chosen interface and model ID, and
 the validation fields above. Keep each model-specific branch explicit so a
 character-limited delivery is never mistaken for a token-limited delivery.
 For current model details, consult the [MiniMax Music 3 model card](https://huggingface.co/MiniMaxAI/MiniMax-Music3), its
 [limitations](https://huggingface.co/MiniMaxAI/MiniMax-Music3#limitations), the
 [MiniMax Music 3.0 announcement](https://www.minimax.io/blog/minimax-music-3-0-next-generation-open-weights-production-ready-versatile-music-model),
-the [Lyria 3.5 music-generation guide](https://ai.google.dev/gemini-api/docs/music-generation),
+the [Lyria music-generation guide](https://ai.google.dev/gemini-api/docs/music-generation),
 and the [Interactions API](https://ai.google.dev/gemini-api/docs/interactions-overview).
 
 ### Per-song prompt and candidate review workflow
@@ -545,8 +516,8 @@ approval state. Each per-song prompt must contain:
 
 - track metadata and the selected chapter or opening role;
 - the complete provider-specific handoff: MiniMax's two `lyrics/input` and
-  `music description/instructions` fields when selected, or Lyria's one
-  `input` text/multimodal payload with its `model-id` and output settings;
+  `music description/instructions` fields when selected, or Lyria's exact
+  Flow settings and prompt or API request with its `model-id` and output settings;
 - the shared musical anchors inherited from the master and, when available, the
   approved anchor track: BPM range, time signature, key/scale when fixed,
   instrument hierarchy,
@@ -782,7 +753,7 @@ For each chapter:
    `PCM signed 16-bit little-endian, 32 kHz, stereo`, matching the documented
    non-streaming output; retain a higher-quality common source format when the
    project explicitly requires it. For Lyria sources, record the actual
-   returned MP3 or WAV and its measured 44.1 kHz stereo properties when
+   returned format, measured sample rate and channel layout when
    available; do not apply the Music 3.0 32 kHz default by assumption. Do not
    upsample to claim quality improvement and do not pass through MP3/AAC or
    another lossy intermediary.
@@ -1343,9 +1314,9 @@ At every gate, and again before completion, verify:
 - the release handoff includes the per-song prompt directory and, when used,
   music manifest, continuity map and selection records;
 - every music track records its selected provider and model ID, and a Lyria
-  track records the correct full-song or 30-second-test role, actual output
-  format and duration, without claiming fixed-singer or audio-reference
-  conditioning;
+  track records the verified release, selected and returned models, role,
+  authorized references, actual format and measured duration without
+  claiming deterministic singer identity;
 - when chapter assembly is required and completed, each assembled chapter has
   exactly one current WAV and one same-version assembly record, with the input
   order, source hashes, PCM format, boundary fades/crossfades, duration, QA

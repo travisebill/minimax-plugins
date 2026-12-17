@@ -7,6 +7,8 @@ description: |
 
 # Three Kingdoms Focus Music
 
+新音樂預設最新正式 Lyria（最低 Lyria 4）。先讀[版本與候選查核](../yt-focus-music-pipeline/references/lyria.md)，逐首執行送出前及候選檢查。無法驗證時暫停，保留既有錄音。
+
 Read [Codex runtime guidance](../../CODEX.md) before using this skill. Resolve bundled skills and resources relative to this installed package.
 
 
@@ -134,7 +136,7 @@ The consequences are structural, not cosmetic:
 - The connector cannot guarantee an instrumental result. Worded exclusions are not a control surface.
 - File metadata confirms the producer but carries no model version, so it cannot establish which model ran.
 
-**Prefer the MCP route when it is available.** Measured 2026-10-22 through `minimax-design`: 18 candidates across six chapters, `params.mode: "instrumental"`, no `lyrics` field, positive-only captions — 18/18 confirmed instrumental by measurement, spectral corroboration and human listening. Duration came from a minute-level timeline written into the prompt: a prompt with no timeline produced 59.9 seconds; the same prompt with a `0:00 … 3:50` timeline produced 188 seconds. Because exact length is not guaranteed, report a **minute range**, not a track count. Read `skills/yt-focus-music-pipeline/references/design-mcp-execution.md` before executing through the MCP.
+**Within an explicitly selected MiniMax workflow, prefer the available MCP route.** Measured 2026-10-22 through `minimax-design`: 18 candidates across six chapters, `params.mode: "instrumental"`, no `lyrics` field, positive-only captions — 18/18 confirmed instrumental by measurement, spectral corroboration and human listening. Duration came from a minute-level timeline written into the prompt: a prompt with no timeline produced 59.9 seconds; the same prompt with a `0:00 … 3:50` timeline produced 188 seconds. Because exact length is not guaranteed, report a **minute range**, not a track count. Read `skills/yt-focus-music-pipeline/references/design-mcp-execution.md` before executing through the MCP.
 
 When only the connector is available, hand over the paste-ready payloads and the chapter plan instead of attempting generation, and say plainly which capabilities the route cannot deliver. Do not spend many turns generating short candidates and stitching them to simulate a long release; the user can produce properly sized tracks in one pass.
 
