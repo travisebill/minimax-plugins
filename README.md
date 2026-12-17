@@ -7,7 +7,7 @@
 | 外掛 | 版本 | 技能數 | 說明 |
 | --- | --- | --- | --- |
 | `learning-game-studio` | 0.2.1 | 2 | 教學遊戲機制與互動回饋 |
-| `three-kingdoms-focus-studio` | 1.9.0 | 9 | 三國音樂企劃、聽審剪輯、長片與宣傳 Shorts、YouTube 發布 |
+| `three-kingdoms-focus-studio` | 1.10.0 | 9 | 新曲預設最新正式 Lyria、三國音樂企劃、聽審剪輯、長片與宣傳 Shorts、YouTube 發布 |
 | `afpds-studio` | 1.0.0 | 2 | AFP / MO:DCA 規格語料庫與頁面渲染器 |
 
 > 本表列的是**原始碼版本**。Codex 的已發布 ZIP 仍是 1.2.1（`codex/dist/`）——

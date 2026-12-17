@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "three-kingdoms-focus-studio",
-  "version": "1.9.0",
-  "description": "三國音樂企劃、直接聽審、修剪複聽、長片合成、直式 Shorts 與 YouTube 發布。支援逐首、章節或成片審閱。",
+  "version": "1.10.0",
+  "description": "新曲預設最新正式 Lyria，逐首核對模型。三國音樂企劃、直接聽審、修剪複聽、長片合成、直式 Shorts 與 YouTube 發布。支援逐首、章節或成片審閱。",
   "author": {
     "name": "Travis Chen"
   },
@@ -16,7 +16,7 @@
       "interface": {
         "displayName": "三國音樂工作室",
         "shortDescription": "三國音樂聽審、長片製作與宣傳 Shorts",
-        "longDescription": "三國音樂企劃、直接聽審、修剪複聽、長片合成、直式 Shorts 與 YouTube 發布。支援逐首、章節或成片審閱。依環境的音訊輸入能力記錄聽感，保留原始 WAV，從長片提出兩個直式故事。分別確認長短片排程、相關影片及置頂留言。另支援角色人聲單曲、循環動畫與頻譜合成。",
+        "longDescription": "新曲預設最新正式 Lyria，逐首核對模型。三國音樂企劃、直接聽審、修剪複聽、長片合成、直式 Shorts 與 YouTube 發布。支援逐首、章節或成片審閱。依環境的音訊輸入能力記錄聽感，保留原始 WAV，從長片提出兩個直式故事。分別確認長短片排程、相關影片及置頂留言。另支援角色人聲單曲、循環動畫與頻譜合成。",
         "developerName": "Travis Chen",
         "category": "Productivity",
         "capabilities": [

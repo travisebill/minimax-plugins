@@ -1,7 +1,7 @@
 ---
 name: yt-focus-music-pipeline
 description: >-
-  統籌三國志 YouTube 專注音樂影片與音樂發布流程的單一入口。當使用者想做長時間專注音樂、
+  新曲使用最新正式 Lyria，核對送出與回傳模型。統籌三國志 YouTube 專注音樂影片與音樂發布流程的單一入口。當使用者想做長時間專注音樂、
   角色人聲單曲 MV、專輯曲目，或需要從構思走到「已核准的音樂 prompt + 封面 + 章節圖 +
   循環影片 + 可上架文案」整套發布包時使用。支援聽審剪輯、成片審閱和長片衍生 Shorts，負責分流到專門 skill、擋下必須人工確認的
   閘門、並管理 skill 之間的交接契約。若使用者只想要單一步驟（例如只寫 prompt、只做審查），
@@ -9,6 +9,8 @@ description: >-
 ---
 
 # 三國志專注音樂影片 — 流程協調層
+
+新音樂預設最新正式 Lyria（最低 Lyria 4）。先讀[版本與候選查核](references/lyria.md)，逐首執行送出前及候選檢查。無法驗證時暫停，保留既有錄音。
 
 Read [Codex runtime guidance](../../CODEX.md) before using this skill. Resolve bundled skills and resources relative to this installed package.
 
@@ -36,16 +38,15 @@ Read [Codex runtime guidance](../../CODEX.md) before using this skill. Resolve b
 
 ---
 
-## MCP 執行層 — 代理直接生成
+## MiniMax 執行層
 
-當環境提供 **`minimax-design` MCP** 時，音樂、圖像、影片的生成由代理**直接執行**，
-不再走「人工貼 prompt → 人工上傳 → 人工回填」。使用者只保留**決策與修改意見**。
+本節只適用於已獲授權的 MiniMax 工作。圖像與影片可獨立選用 MCP，不能據此更換音樂供應商。
 
 完整執行手冊（能力契約、參數表、坑 A–K、產出取回、閘門規則、直連 MCP、實測單價）：
 
 > **讀 [references/design-mcp-execution.md](references/design-mcp-execution.md)** — 動手前先讀它。
 
-### 三條路由，按環境選
+### 選定 MiniMax 後的三條路由
 
 | 情況 | 走哪條 | 結果 |
 |---|---|---|
@@ -95,9 +96,9 @@ MCP 執行層**不取消**任何閘門。創意核准 ≠ 供應商執行授權�
 需求分流
   → 發布類型分類（focus-music STEP 1）
   → 專案規格閘門「確認規格」（video-project 的規格閘門）
-  → 音樂 prompt：music3-instrumental-prompts 撰寫
+  → 依最新正式 Lyria 的實際介面撰寫音樂提示
   → three-kingdoms-music-review 審查確切最終 payload，保存版本化報告
-  → 「prompt 已確認」後，依已核准的供應商、設定與候選數立即生成（MCP 執行層）
+  → 核實執行授權、預算、設定與候選數，通過 before 後生成，通過 candidate 後篩選
   → 音檔來源驗證，再依聽審流程分開記錄量測、實聽與銜接，必要時另存剪輯版並複聽
   → 依模式記錄候選推薦、授權代選或使用者核准
   → 章節拼接：video-project 的 chapter audio assembly
@@ -120,9 +121,9 @@ MCP 執行層**不取消**任何閘門。創意核准 ≠ 供應商執行授權�
   → 領域邊界確認（vocal-single §Domain boundaries）
   → 規格與核准閘門
   → 歌詞 + 虛構演唱音色指引 + 發音與韻律鎖
-  → 音樂 prompt（Music 3.0 或 Lyria 3.5）
+  → 依最新正式 Lyria 準備歌詞和編曲提示
   → 分鏡圖核准
-  → 外部生成（MCP 執行層或供應商介面）+ 字幕後製
+  → 核對授權與模型後生成，查驗候選來源、實聽及選曲後製作字幕
   → 驗證
 ```
 
@@ -168,13 +169,14 @@ MCP 執行層**不取消**任何閘門。創意核准 ≠ 供應商執行授權�
 
 ## 供應商選擇
 
-音樂生成供應商由使用者決定，不要自行改：
+新音樂預設 Google Flow Music。僅在使用者另行指定且專案允許時改走其他路線。
 
-- **MiniMax Design MCP**（環境有 MCP 時的首選）— `generate_music:music-3.0`，`prompt` ≤ **2,000 字元**，
+- **Google Flow Music 或另行授權的 Gemini API** 依[最新正式 Lyria 流程](references/lyria.md)執行。
+
+- **MiniMax Design MCP**（已指定 MiniMax 時）— `generate_music:music-3.0`，`prompt` ≤ **2,000 字元**，
   器樂控制閥是 `params.mode: "instrumental"`（**不是** `lyrics`），**沒有任何時長參數**，
   長度只能靠 prompt 內的分鐘級時間軸。詳見 [MCP 執行層](references/design-mcp-execution.md)。
 - **MiniMax Music 3.0 公開 API** — 公開 API 與網頁欄位使用 `model: music-3.0`，`prompt` 上限 **2,000 字元**，`lyrics` 分開送出，器樂控制閥是 `is_instrumental: true`。上限 5 分鐘。既有付費／Token Plan 用戶保留存取權（120 RPM）；**自 2026-08-20 起付費 Music Generation API 不再開放新用戶** — 不要把新用戶導去申請金鑰。
-- **Google Gemini API / Lyria 3.5** — 全曲用 `lyria-3.5`，走 Interactions API 的**單一 `input`**（文字或文字＋圖片清單）payload。`lyria-3-clip-preview` 僅供 30 秒 prompt 測試。**不可**套用 MiniMax 的 `lyrics` + `instructions` 兩欄制。
 
 **絕對不要**把開源權重（`MiniMaxAI/MiniMax-Music3`）的 token 上限當成公開 API 的字元上限，兩者不同；
 也**不要**把 SGLang 的 `max_new_tokens` 當成 MCP 或公開 API 的長度控制。詳情讀 `skills/music3-instrumental-prompts/references/api-contract.md`。

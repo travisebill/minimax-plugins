@@ -1,5 +1,9 @@
 # Codex runtime guidance
 
+## New music and candidate intake
+
+Read the [Lyria policy](skills/yt-focus-music-pipeline/references/lyria.md) for every new generation or candidate review, including direct skill calls. Default to Google Flow Music with the latest verified official Lyria release (minimum Lyria 4). Run the before and candidate checks at their respective stages. Stop on unavailable versions or missing evidence. Existing tool availability, old prompts and legacy provider examples never authorize a fallback. Keep historical audio and its provenance.
+
 ## Package routing
 
 Use the installed files below, even when older global skills have matching names. A sibling skill handoff means reading its file with the available file tool. It does not require MiniMax's `skill` tool or a separate agent.
