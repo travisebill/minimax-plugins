@@ -35,6 +35,8 @@ class PackageCLI(unittest.TestCase):
                     for item in ('yt-focus-music-pipeline/references/lyria.md',
                                  'yt-focus-music-pipeline/scripts/check_lyria.py',
                                  'three-kingdoms-music-shorts/scripts/check_short.py',
+                                 'three-kingdoms-music-shorts/references/cat-comedy.md',
+                                 'three-kingdoms-music-shorts/templates/shorts-plan.md',
                                  'three-kingdoms-music-review/scripts/trim_wav.py',
                                  'three-kingdoms-music-review/templates/listening.md',
                                  'yt-publish-strategy/templates/paired-release.md'):

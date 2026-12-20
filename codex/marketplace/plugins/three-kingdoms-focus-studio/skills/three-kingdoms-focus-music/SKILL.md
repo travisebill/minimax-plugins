@@ -175,7 +175,7 @@ For song covers, choose one clear visual metaphor that fits the track: river mis
 
 Apply the [shared review scope](../../CODEX.md#review-scope-for-long-form-instrumental-projects) before item-level waits. Use [listening and editing](../three-kingdoms-music-review/SKILL.md) on originals, edits, chapter joins and master. Check theme, fatigue, level jumps, natural decays and unwanted restarts. Maintain a sample-accurate cue sheet from the selected edits and actual overlaps. Compare chapter and song starts against the rendered soundtrack before rounding public timecodes. Document all listening gaps. A chapter or film approval covers that version only.
 
-At long-form completion, proactively offer [two vertical concepts](../three-kingdoms-music-shorts/SKILL.md) with an option to skip. Await selection before production. Route both packages to [YouTube release checks](../yt-publish-strategy/SKILL.md).
+At long-form completion, offer [story and music Shorts](../three-kingdoms-music-shorts/SKILL.md) as appropriate. Respect a request for a single concept or none. Await selection before production. Route each approved package to [YouTube release checks](../yt-publish-strategy/SKILL.md).
 
 ## STEP 5: Maintain a Reusable Release Record
 
