@@ -22,6 +22,8 @@ Use the installed files below, even when older global skills have matching names
 
 Resolve a skill's `references/`, `templates/` and `scripts/` relative to that skill directory. Keep generated project files in the user's workspace, outside the installed plugin. `SKILL.cn.md` and `meta.yaml` are retained upstream companion material; `SKILL.md` is the executable workflow entrypoint.
 
+For instrumental Shorts, follow the [Shorts workflow](skills/three-kingdoms-music-shorts/SKILL.md) even when resuming a single cut. Check the project’s creative brief and approved versions. Story A and music B are independent concepts, separate from the review modes below. Keep channel examples and private analytics in the project.
+
 ## Review scope for long-form instrumental projects
 
 Read the project record first. Apply this section to all bundled skills including direct invocations. It takes precedence over the individual per-asset waiting steps below those skills' headings. Keep all technical, listening, provenance, prompt and safety checks in every mode.

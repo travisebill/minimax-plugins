@@ -1,6 +1,10 @@
 # 三國音樂工作室 — Codex 版
 
-原始碼版本 1.10.0。倉庫舊版 ZIP 與市場原始碼分開管理。
+原始碼版本 1.11.0。倉庫舊版 ZIP 與市場原始碼分開管理。
+
+## 1.11.0 故事篇與音樂篇
+
+從[直式短片](skills/three-kingdoms-music-shorts/SKILL.md)開始。故事篇 A 可用[貓咪生活小喜劇](skills/three-kingdoms-music-shorts/references/cat-comedy.md)，保留自然玩耍的意外與反應。音樂篇 B 以完整樂句為主。分別選段、試框和驗收，依指定支數提供[分鏡紀錄](skills/three-kingdoms-music-shorts/templates/shorts-plan.md)。只改 A 時保留 B 和原試剪。
 
 ## 1.10.0 新曲與候選
 
@@ -31,7 +35,7 @@
 
 在 Codex 外掛介面選取「三國音樂工作室」後，直接描述需求。技能可自然觸發；若環境有同名全域技能，從此外掛進入可確保使用移植版本。
 
-本資料夾是單一 Agent Plugins 1.0 套件，另含 `.codex-plugin/plugin.json` 供 Codex 相容使用。本機 CLI 安裝請使用一併交付的完整 marketplace 包及其 `scripts/install_plugins.py`。
+本資料夾是單一 Agent Plugins 1.0 套件，另含 `.codex-plugin/plugin.json` 供 Codex 相容使用。本機 CLI 請依[Git 市場安裝說明](https://github.com/travisebill/minimax-plugins/tree/main/codex)安裝，核對目前啟用版本。
 
 整體流程入口為 `yt-focus-music-pipeline`。範例：「規劃一支三國主題讀書音樂影片，先整理規格，再完成提示詞審查。」
 

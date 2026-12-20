@@ -29,7 +29,7 @@ Read [Codex runtime guidance](../../CODEX.md) before using this skill. Resolve b
 | `three-kingdoms-video-project` | `skills/three-kingdoms-video-project/` | 角色導向的專案包、規格閘門、master prompt、候選審查、章節音訊拼接、兩階段封面 |
 | `music3-instrumental-prompts` | `skills/music3-instrumental-prompts/` | 純器樂 Music 3.0 Structured Caption 撰寫（templates/ + references/） |
 | `three-kingdoms-music-review` | `skills/three-kingdoms-music-review/` | prompt 與音檔的審查 QA，附 `scripts/measure_audio.py` |
-| `three-kingdoms-music-shorts` | `skills/three-kingdoms-music-shorts/` | 純音樂長片選段、兩案提案、直式動畫與成片驗收 |
+| `three-kingdoms-music-shorts` | `skills/three-kingdoms-music-shorts/` | 貓咪生活小喜劇、音樂欣賞、直式動畫與成片驗收 |
 | `three-kingdoms-vocal-single` | `skills/three-kingdoms-vocal-single/` | 角色人聲單曲、歌詞與發音鎖、分鏡圖、YouTube Short 分支 |
 | `audio-reactive-waveform` | `skills/audio-reactive-waveform/` | 用小型頻譜資料在成片渲染時疊加波形，也支援剪輯器用的透明素材 |
 | `yt-publish-strategy` | `skills/yt-publish-strategy/` | **YouTube 發布策略**：標題與關鍵字選詞、說明結構、hashtag 使用、AI 揭露義務、YPP 變現合規、競爭者基準 |
@@ -105,7 +105,7 @@ MCP 執行層**不取消**任何閘門。創意核准 ≠ 供應商執行授權�
   → 封面圖兩階段：無文字母版 → 有標題成品（依審閱模式分別保留確認或代選紀錄）
   → 15 秒循環影片：MiniMax-H3，以已核准封面為首幀；產出後剝音軌 + 量測循環接縫
   → 整片合成：按 video-project 的 Full-length video production，需要波形時使用頻譜資料串流疊加
-  → 長片完成後主動提出兩個 Shorts 創意，使用者可略過、選一或兩案
+  → 依需求評估故事篇 A 與音樂篇 B，使用者可略過、選一或兩案
   → 分別準備長短片發布文案 + 置頂留言草稿 + 歸檔紀錄
   → 交付前 QC
 ```
@@ -137,7 +137,7 @@ MCP 執行層**不取消**任何閘門。創意核准 ≠ 供應商執行授權�
 
 ### 長片衍生宣傳 Shorts
 
-純音樂長片的直式預告直接交給 [三國音樂直式短片](../three-kingdoms-music-shorts/SKILL.md)。可從已完成長片單獨開始。先提案，等選定方案、授權及費用確認再生成。若只要求上架，直接走發布路徑。兩片獨立驗收，共用曲名與時間碼對照表。
+純音樂長片的直式預告直接交給 [三國音樂直式短片](../three-kingdoms-music-shorts/SKILL.md)。可從已完成長片或現有試剪單獨開始。先查專案的角色、案例與片主偏好。故事篇 A 可用[貓咪生活小喜劇](../three-kingdoms-music-shorts/references/cat-comedy.md)，音樂篇 B 以完整樂句帶動畫面。依指定題材和支數提案，等選定方案、授權及費用確認再生成。逐支記錄曲首、剪入點和驗收結果。若只要求上架，直接走發布路徑。
 
 ### 路徑 D — 發布策略（標題、說明、關鍵字、變現合規）
 

@@ -1,4 +1,4 @@
 interface:
   display_name: "三國音樂直式短片"
-  short_description: "挑選長片代表樂句，設計兩種直式故事並核對短片節奏、音畫及發布設定"
-  default_prompt: "使用 $three-kingdoms-music-shorts，從核准長片提出兩個直式短片方案，等我選擇再製作。"
+  short_description: "從長片規劃貓咪生活小喜劇與音樂欣賞短片，實聽選段並檢查直式構圖"
+  default_prompt: "使用 $three-kingdoms-music-shorts，先讀專案偏好，為故事篇與音樂篇分別選段及提案，等我選擇再製作。"
