@@ -6,6 +6,8 @@ Read the [Lyria policy](skills/yt-focus-music-pipeline/references/lyria.md) for 
 
 ## Package routing
 
+凡長片、MV、故事／音樂 Shorts，在企劃時先完成[多音軌聲音設計](skills/yt-focus-music-pipeline/references/sound-design.md)的片型決策，並於成片驗收檢查。Sound 是可選環境音／音效工具，不更換核准音樂或角色聲線。
+
 Use the installed files below, even when older global skills have matching names. A sibling skill handoff means reading its file with the available file tool. It does not require MiniMax's `skill` tool or a separate agent.
 
 | Request | Bundled skill |

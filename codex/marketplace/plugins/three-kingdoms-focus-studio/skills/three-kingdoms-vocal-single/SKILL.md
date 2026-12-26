@@ -16,6 +16,8 @@ description: >-
 
 Read [Codex runtime guidance](../../CODEX.md) before using this skill. Resolve bundled skills and resources relative to this installed package.
 
+MV 與角色短影音先讀[多音軌聲音設計](../yt-focus-music-pipeline/references/sound-design.md)，保持核准演唱聲線、歌曲及歌詞；可另提與畫面同步的環境音和動作音效，不能用 Sound 取代演唱。
+
 
 Create one reusable `角色人聲單曲企劃包`. The core is one song identity tied to
 one Three Kingdoms character and one versioned fictional singing-voice profile.
