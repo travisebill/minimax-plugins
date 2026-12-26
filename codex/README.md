@@ -9,7 +9,7 @@
 | 外掛 | 版本 | 可以做什麼 |
 | --- | --- | --- |
 | 教學遊戲工作室 `learning-game-studio` | 0.2.1 | 學習目標與遊戲機制配對、互動實作、回饋動畫、進度獎勵、手機與無障礙驗收 |
-| 三國音樂工作室 `three-kingdoms-focus-studio` | 1.11.0 | 實聽剪輯、長片衍生 Shorts、音樂與影片企劃、純器樂提示詞、角色人聲單曲、候選審查、章節拼接、封面、整部上傳影片製作與 YouTube 文案 |
+| 三國音樂工作室 `three-kingdoms-focus-studio` | 1.12.0 | 實聽剪輯、長片衍生 Shorts、音樂與影片企劃、純器樂提示詞、角色人聲單曲、候選審查、章節拼接、封面、整部上傳影片製作與 YouTube 文案 |
 | AFP 文件工作室 `afpds-studio` | 1.0.0 | AFP / MO:DCA 規格知識（附 AFPC 全文語料與位元組驗證器）＋ MO:DCA 資料流 → PNG 頁面渲染器 |
 
 ## 安裝
@@ -24,7 +24,7 @@ codex plugin add three-kingdoms-focus-studio@travis-codex-studios
 codex plugin list --marketplace travis-codex-studios --json
 ```
 
-確認三國音樂工作室為 1.11.0 或更新版本，再開新對話。新曲依[版本查核流程](marketplace/plugins/three-kingdoms-focus-studio/skills/yt-focus-music-pipeline/references/lyria.md)使用最新正式 Lyria。舊 ZIP 不會跟隨 Git 更新。
+確認三國音樂工作室為 1.12.0 或更新版本，再開新對話。新曲依[版本查核流程](marketplace/plugins/three-kingdoms-focus-studio/skills/yt-focus-music-pipeline/references/lyria.md)使用最新正式 Lyria。舊 ZIP 不會跟隨 Git 更新。
 
 若現有對話仍列舊版，開新對話再確認。短片直接使用 [three-kingdoms-music-shorts](marketplace/plugins/three-kingdoms-focus-studio/skills/three-kingdoms-music-shorts/SKILL.md)。只做提案即可測試，確認能區分貓咪生活小喜劇、音樂欣賞及單支修訂，並保留原剪輯。
 

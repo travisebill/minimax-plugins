@@ -14,6 +14,8 @@ description: >-
 
 Read [Codex runtime guidance](../../CODEX.md) before using this skill. Resolve bundled skills and resources relative to this installed package.
 
+每次建立音樂影片、MV 或 Shorts 的企劃，讀[多音軌聲音設計](references/sound-design.md)，記錄環境音、音效、音樂、旁白的使用或省略理由；既有 Lyria 音樂與審閱閘門維持不變。
+
 
 本 skill **不重做**底下專門 skill 的工作。它只做三件事：
 

@@ -4,7 +4,7 @@
   "ported_date": "2026-10-05",
   "name": "three-kingdoms-focus-studio",
   "source_version": "1.4.0",
-  "codex_version": "1.11.0",
+  "codex_version": "1.12.0",
   "files": [
     {
       "source_path": ".minimax-plugin/plugin.json",
@@ -157,14 +157,14 @@
       "source_path": "skills/three-kingdoms-vocal-single/SKILL.md",
       "source_sha256": "63fb3bac68abc144b0bfeacc02aae7559253ba682f73920c1e69762b5d1cb2a8",
       "codex_path": "skills/three-kingdoms-vocal-single/SKILL.md",
-      "codex_sha256": "10fdc68366e20b9f99ec5eeca6d827eac047f3429e63f781a4db270d94968771",
+      "codex_sha256": "4ea755cea1ac4b7080ef49cd715927c8c5b16f3968d5a62620f93ddcd1277811",
       "change": "adapted"
     },
     {
       "source_path": "skills/yt-focus-music-pipeline/SKILL.md",
       "source_sha256": "aa2737ca1be5afcc15f5851ad76ee83410bd4e3fce2326023e47906dda8ec9e0",
       "codex_path": "skills/yt-focus-music-pipeline/SKILL.md",
-      "codex_sha256": "2250e4c06511db6c130da02bbf3e6f3abbd9d5eb3fd387d43f49c69dd5f00c3a",
+      "codex_sha256": "9b77cf0af66c17bf67be51dbece2b0e24b79470e0feb73af48e7b478098dd917",
       "change": "adapted"
     },
     {
@@ -207,21 +207,21 @@
       "source_path": null,
       "source_sha256": null,
       "codex_path": ".codex-plugin/plugin.json",
-      "codex_sha256": "805f2c5bd325e125697706ca19071a1cec1a0214169c17ddde57f1ffaa0d8f4b",
+      "codex_sha256": "aa6265d5c50bf5281492f495bd3da984cb5f8da00a8c8f91db85aa8faa64cc7f",
       "change": "adapted"
     },
     {
       "source_path": null,
       "source_sha256": null,
       "codex_path": "CODEX.md",
-      "codex_sha256": "1b10af15a424f14194d91289b6a4d3fbe3ff583c5ba38b369c16baf508f32c93",
+      "codex_sha256": "e67a4fab5c81b3b14d2e41cc5d2f823676a1df05e27f058ff9e3d975b04e0456",
       "change": "adapted"
     },
     {
       "source_path": null,
       "source_sha256": null,
       "codex_path": "README.md",
-      "codex_sha256": "b3697a5f85423f2147c154de411fe38f7bc622bd29b29a034776ef049c41a367",
+      "codex_sha256": "527cbe2e9d93c8808f0072baa7ac3ca4fa423fd2732975bbd1a0b71f5f1a2175",
       "change": "adapted"
     },
     {
@@ -235,7 +235,7 @@
       "source_path": null,
       "source_sha256": null,
       "codex_path": "plugin.json",
-      "codex_sha256": "ea659bdc1c204d555a898e611598530836a2b0d2a9e5d8a7cd5221db559a24b4",
+      "codex_sha256": "732b29dd214aded025122f96de2f1d684729471b45aa939541b100a0660a288c",
       "change": "adapted"
     },
     {
@@ -452,7 +452,7 @@
       "source_path": null,
       "source_sha256": null,
       "codex_path": "skills/three-kingdoms-music-shorts/SKILL.md",
-      "codex_sha256": "e0b96a975756dc3cc1cdae0395f84a9800618877290be15feda9065ba6a3632d",
+      "codex_sha256": "8b8dd49cd4dac2a997f7b8e65c49c23abc130e7fe254eeb440b9377df6b4ddb2",
       "change": "codex_native_not_in_source"
     },
     {
@@ -503,7 +503,14 @@
       "codex_path": "skills/three-kingdoms-music-shorts/templates/shorts-plan.md",
       "codex_sha256": "e8d8f2dd09eb55a3bcd08312b4ebc6768e07c55f605f0da10ce10e5fb3b1329d",
       "change": "codex_native_not_in_source"
+    },
+    {
+      "source_path": null,
+      "source_sha256": null,
+      "codex_path": "skills/yt-focus-music-pipeline/references/sound-design.md",
+      "codex_sha256": "2509c23250fe506ef56f0b72680a0a258a3544f5a9826f73f7844d6d580bbfad",
+      "change": "codex_native_not_in_source"
     }
   ],
-  "revision_date": "2026-12-20"
+  "revision_date": "2026-12-26"
 }
